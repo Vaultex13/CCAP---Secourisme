@@ -10,7 +10,7 @@ body{font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Inter,sans-serif;
  background:radial-gradient(1100px 500px at 110% -10%,#ff8a3d26,transparent 60%),radial-gradient(900px 420px at -20% 15%,#3b82f622,transparent 60%),var(--bg);background-attachment:fixed}
 header{position:sticky;top:0;z-index:5;padding:12px 14px;background:rgba(11,14,26,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:10px;flex:none;box-shadow:0 4px 14px #ff8a3d44;object-fit:cover}
-header .tt{flex:1;font-weight:800;font-size:17px;line-height:1.15}header .tt small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+header .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:17px;line-height:1.15}header .tt small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
 .chip{font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;white-space:nowrap}
 .home{border:0;background:none;color:var(--mut);font-size:20px;padding:2px 4px}
 main{padding:14px;max-width:720px;margin:0 auto}
@@ -65,6 +65,16 @@ main{padding:14px;max-width:720px;margin:0 auto}
 #m>*{animation:rise .35s both}#m>*:nth-child(2){animation-delay:.04s}#m>*:nth-child(3){animation-delay:.08s}#m>*:nth-child(4){animation-delay:.12s}#m>*:nth-child(5){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .foot:empty{display:none}
+@media (max-width:480px){header.act .tt{display:none}}
+.bulb{margin-left:auto;display:flex;align-items:center;gap:4px;border:1px solid #ffffff1f;background:var(--card);color:#8b90ad;border-radius:99px;height:32px;padding:0 10px 0 8px;font-weight:800;font-size:12px;cursor:pointer;flex:none;transition:color .25s,background .25s,box-shadow .25s,border-color .25s}
+.bulb:hover{color:#e6e8f5}.bulb.on{color:#fde047;background:#fde04722;border-color:#fde04788;box-shadow:0 0 16px #fde04766}.bulb.on .glass{fill:#fde04755}
+.bulb.hint{animation:hint 1.6s ease-in-out 2}@keyframes hint{0%,100%{box-shadow:none}50%{color:#fde047;box-shadow:0 0 14px #fde04788;border-color:#fde04788}}
+.help{position:fixed;left:12px;right:12px;max-width:700px;margin:0 auto;top:calc(62px + env(safe-area-inset-top));z-index:95;background:linear-gradient(135deg,#2b2a1d,#151a2e 55%);border:1px solid #fde04766;border-radius:16px;padding:12px 40px 14px 14px;box-shadow:0 18px 40px #000b;animation:pop .22s cubic-bezier(.2,1.4,.4,1)}
+.help.out{animation:fade .18s reverse forwards}
+.help .hh{font-size:12px;font-weight:800;letter-spacing:.06em;color:#fde047;text-transform:uppercase;margin-bottom:5px}
+.help .ht{font-size:14.5px;line-height:1.5;color:#f2f3fb;min-height:1.5em;cursor:pointer}.help .ht.typing::after{content:"▍";color:#fde047;animation:blink .7s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.hx{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:9px;width:28px;height:28px;cursor:pointer;font-size:13px}
+.sbar b{flex:1;text-align:left;margin:0}
 .vcard{margin:0 0 12px;border-radius:18px;padding:12px;background:linear-gradient(135deg,#ef444426,#f9731614 55%,var(--card));border:1px solid #f8717166;position:relative;overflow:hidden}
 .vcard.miss{margin-top:10px}
 .vcard .vh b{display:block;font-size:15.5px;color:#fff}.vcard .vh span{font-size:12.5px;color:#fecaca}
@@ -100,9 +110,12 @@ main{padding:14px;max-width:720px;margin:0 auto}
 .grid2 .big:nth-child(1){background:linear-gradient(160deg,#c084fc26,var(--card) 60%)}.grid2 .big:nth-child(2){background:linear-gradient(160deg,#fbbf2426,var(--card) 60%)}.grid2 .big:nth-child(3){background:linear-gradient(160deg,#34d39926,var(--card) 60%)}.grid2 .big:nth-child(4){background:linear-gradient(160deg,#22d3ee26,var(--card) 60%)}
 .hero2{background:linear-gradient(135deg,#ff8a3d40,#ff6b7a1a 55%,var(--card))!important;border-color:#ff8a3d66!important}
 .sure span:nth-of-type(1){border-color:#ff6b7a66;color:#ffc2c8}.sure span:nth-of-type(2){border-color:#fbbf2466;color:#fde68a}.sure span:nth-of-type(3){border-color:#60a5fa66;color:#bfdbfe}.sure span:nth-of-type(4){border-color:#34d39966;color:#a7f3d0}.sure span:nth-of-type(5){border-color:#c084fc66;color:#e9d5ff}
-.door,.dots3{border:1px solid #ffffff22;background:var(--card);color:#fff;border-radius:12px;width:40px;height:38px;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s,background .2s}
-.door:hover{background:#ff6b7a33;transform:rotate(-8deg) scale(1.08)}.dots3{font-size:22px;font-weight:900;line-height:1}.dots3:hover{background:var(--card2);transform:scale(1.08)}
-.dd{position:absolute;right:12px;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:250px;box-shadow:0 18px 40px #000a;animation:pop .2s cubic-bezier(.2,1.4,.4,1);z-index:60}
+.dots3{border:1px solid #ffffff22;background:var(--card);color:#fff;border-radius:12px;width:40px;height:38px;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s,background .2s}
+.door{display:flex;align-items:center;gap:6px;border:1px solid #ffffff26;background:var(--card);color:#ffd7d7;border-radius:12px;height:38px;padding:0 11px;font-weight:800;font-size:13px;cursor:pointer;flex:none;transition:background .2s,transform .2s}.door:hover{background:#ff6b7a30;transform:translateY(-1px)}
+.dsvg .dpan{transform-origin:12px 12px;transition:transform .3s}.door:hover .dpan{transform:scaleX(1.35)}.dsvg .darr{transition:transform .3s}.door:hover .darr{transform:translateX(-2px)}
+.qic .dsvg{width:46px;height:42px;color:#ffb3bb}
+.dots3{font-size:22px;font-weight:900;line-height:1}.dots3:hover{background:var(--card2);transform:scale(1.08)}
+.dd{position:absolute;left:12px;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:250px;box-shadow:0 18px 40px #000a;animation:pop .2s cubic-bezier(.2,1.4,.4,1);z-index:60}
 .dd button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);font-weight:700;font-size:14.5px;padding:11px 12px;border-radius:11px;cursor:pointer;transition:background .15s,transform .15s}.dd button:hover{background:var(--card2);transform:translateX(3px)}
 .dd button:nth-child(2),.dd button:nth-child(3){color:#ffb3bb}
 .errbar{position:sticky;top:64px;z-index:4;display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(21,26,46,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
@@ -123,7 +136,7 @@ main{padding:14px;max-width:720px;margin:0 auto}
 .score{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tip{font-size:12.5px;color:var(--mut);margin:4px 2px 12px;display:flex;gap:6px;flex-wrap:wrap}.tip span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 </style></head><body>
-<header><button class="door" id="door" title="Quitter" style="display:none">🚪</button><img class="logo" src="icon-192.png" alt=""><div class="tt">CCAP Secourisme</div><span class="chip" id="chrono" style="display:none">⏱ 0:00</span><button class="dots3" id="menu" title="Menu">⋮</button><div class="dd" id="dd" hidden><button data-a="errs">📕 Mes erreurs</button><button data-a="clrerr">🧹 Effacer mes erreurs</button><button data-a="reset">↺ Remettre à zéro la progression</button></div></header>
+<header><button class="dots3" id="menu" title="Menu">⋮</button><img class="logo" src="icon-192.png" alt=""><div class="tt">CCAP Secourisme</div><button class="bulb" id="bulb" title="Besoin d'aide ?"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="glass" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2V17h5v-1c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>Aide</span></button><span class="chip" id="chrono" style="display:none">⏱ 0:00</span><button class="door" id="door" title="Retour" style="display:none"><svg class="dsvg" viewBox="0 0 26 24" width="22" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h11v18H12"/><path class="dpan" d="M12 3l-4.5 2.6v15.2L12 21z" fill="currentColor" fill-opacity=".18"/><circle cx="9.6" cy="12.4" r=".9" fill="currentColor" stroke="none"/><path class="darr" d="M6 12H1.5m2.6-2.8L1.3 12l2.8 2.8"/></svg><span>Retour</span></button><div class="dd" id="dd" hidden><button data-a="errs">📕 Mes erreurs</button><button data-a="clrerr">🧹 Effacer mes erreurs</button><button data-a="reset">↺ Remettre à zéro la progression</button></div></header><div class="help" id="help" hidden><button class="hx" id="hx" title="Fermer">✕</button><div class="hh">💡 Besoin d'aide ?</div><div class="ht" id="ht"></div></div>
 <main id="m"></main><div class="foot" id="f"></div>
 <script>
 // Oral blanc secourisme — ce qui doit être DIT, d'après les fiches J1/J2 et le manuel (pages imprimées)
@@ -337,11 +350,11 @@ function weakEps(){return ALL.map(e=>({e,h:H.ep[e.id]})).filter(x=>x.h&&(x.h.las
 function weakQs(){return QUESTIONS.filter(q=>H.q[q[0]]&&H.q[q[0]].last===2)}
 function weak(){const E=weakEps().slice(0,6).map(x=>mkEp(x.e,x.e.cat==='RCP'&&!['rcpe','rcpn'].includes(x.e.id))),Q=weakQs().slice(0,6).map(mkQ);if(!E.length&&!Q.length)return;R={title:'Points faibles',items:[...E,...Q],i:0};startChrono();show()}
 function openSlot(){let o=document.getElementById('slotov');if(o)return;document.getElementById('dd').hidden=true;o=document.createElement('div');o.id='slotov';
- o.innerHTML='<div class="sbar"><button id="slotx" title="Quitter le slot"><span class="door">🚪</span>Quitter</button><b>🎰 Slot des procédures</b></div><iframe src="slot.html" title="Slot des procédures"></iframe>';
- document.body.appendChild(o);document.body.style.overflow='hidden';
+ o.innerHTML='<div class="sbar"><b>🎰 Slot des procédures</b><button class="bulb" id="bulb2" title="Besoin d\'aide ?">💡<span>Aide</span></button><button id="slotx" class="door" title="Retour">'+DOORI+'<span>Retour</span></button></div><iframe src="slot.html" title="Slot des procédures"></iframe>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';setTimeout(bulbHint,60);document.getElementById('bulb2').onclick=e=>{e.stopPropagation();HOPEN?helpClose():helpOpen();document.getElementById('bulb2').classList.toggle('on',HOPEN)};
  document.getElementById('slotx').onclick=()=>{if(document.getElementById('qbox'))return;const q=document.createElement('div');q.id='qbox';
-  q.innerHTML='<div class="qin"><div class="qic">🚪</div><b>Êtes-vous sûr de vouloir quitter ?</b><span>Tu reviens au menu d\'accueil.</span><div class="qbt"><button id="qno">Non</button><button id="qyes">Oui</button></div></div>';
-  o.appendChild(q);document.getElementById('qno').onclick=()=>q.remove();document.getElementById('qyes').onclick=()=>{o.remove();document.body.style.overflow='';homeV()}}}
+  q.innerHTML='<div class="qin"><div class="qic">'+DOORI+'</div><b>Êtes-vous sûr de vouloir quitter ?</b><span>Tu reviens au menu d\'accueil.</span><div class="qbt"><button id="qno">Non</button><button id="qyes">Oui</button></div></div>';
+  o.appendChild(q);document.getElementById('qno').onclick=()=>q.remove();document.getElementById('qyes').onclick=()=>{helpClose(true);o.remove();document.body.style.overflow='';homeV()}}}
 
 function startChrono(){T0=Date.now();clearInterval(TI);$('#chrono').style.display='';TI=setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000);$('#chrono').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
 function stopChrono(){clearInterval(TI)}
@@ -369,7 +382,7 @@ function exStart(kind,pickId,items){EXN={ex:($('#exN')?.value||EXN.ex).trim(),ca
  items.forEach(it=>{if(it.kind==='ep'){it.shown=it.lines.length;it.crit={}}else it.show=true});
  R={title:kind==='oral'?'Oral blanc complet':'Épreuve',exam:{...EXN},kind,pickId,items,i:0};startChrono();show()}
 function exClone(it){if(it.kind==='q')return mkQ(it.q);const n=mkEp(it.e,false,true);n.sc=it.sc;if(it.evo){n.evo=it.evo;n.evoAt=n.lines.length;n.lines.push(...it.evo.s)}return n}
-function exEnd(){stopChrono();const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,elim=false,h='';
+function exEnd(){setTimeout(bulbHint,60);stopChrono();const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,elim=false,h='';
  R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,v=Object.values(it.st),d=v.filter(x=>x===1).length,ds=v.filter(x=>x===3).length;ok+=d+ds;tot+=n;if(it.crit.elim)elim=true;
    const miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m),dis=it.lines.filter((_,k)=>it.st[k]===3).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);
    h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${it.crit.elim?'⛔':Math.round(100*(d+ds)/n)+' %'}</span></h3>
@@ -388,8 +401,27 @@ function infNext(){if(!BAG.length)BAG=shuffle(ALL.map(e=>({e})));const x=BAG.pop
 function infinite(){BAG=[];R={title:'Oral à l\'infini',inf:true,items:[infNext()],i:0};startChrono();show()}
 function single(e){R={title:'Épreuve',items:[mkEp(e)],i:0};startChrono();show()}
 function quiz(){R={title:'Questions de cours',items:shuffle(QUESTIONS).slice(0,10).map(mkQ),i:0};stopChrono();$('#chrono').style.display='none';show()}
-let VIEW='home';
-function setHead(act){VIEW=act;document.getElementById('door').style.display=act==='home'?'none':'';document.getElementById('menu').style.display=act==='home'?'':'none';document.getElementById('dd').hidden=true}
+let VIEW='home';const DOORI='<svg class="dsvg" viewBox="0 0 26 24" width="22" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h11v18H12"/><path class="dpan" d="M12 3l-4.5 2.6v15.2L12 21z" fill="currentColor" fill-opacity=".18"/><circle cx="9.6" cy="12.4" r=".9" fill="currentColor" stroke="none"/><path class="darr" d="M6 12H1.5m2.6-2.8L1.3 12l2.8 2.8"/></svg>';
+function setHead(act){VIEW=act;document.querySelector('header').classList.toggle('act',act!=='home');document.getElementById('door').style.display=act==='home'?'none':'';document.getElementById('dd').hidden=true;helpClose(true);setTimeout(bulbHint,60)}
+const HELP={home:"Commence par 🎓 Oral blanc complet : c'est l'examen comme le jour J. ♾️ enchaîne les épreuves sans fin, 🎲 en tire une au hasard, ❓ te pose les questions de cours, 🎰 le slot te fait réciter une procédure. 👥 Mode examinateur : un ami te fait passer l'oral. 🎯 Mes points faibles apparaît dès que tu rates quelque chose. Dans la liste, ton dernier score s'affiche sur chaque épreuve. Le menu ⋮ en haut à gauche ouvre 📕 Mes erreurs.",
+ ep:"Lis la situation, puis fais l'épreuve à voix haute sans regarder l'écran. Ensuite, touche « Phrase suivante » pour découvrir ce qu'il fallait dire, une phrase à la fois. 🗣️ = à dire · 🖐️ = geste. Touche une phrase : 1 fois = ✓ dite, 2 fois = ✗ oubliée. Les étiquettes ①②③④ suivent le cours : observer, alerter, secourir, surveiller. Un doute ? Regarde la vidéo 🎬. La porte « Retour » te ramène au menu.",
+ inf:"Les épreuves s'enchaînent sans fin. Fais chaque épreuve à voix haute, puis « Phrase suivante » pour vérifier : 1 appui = ✓, 2 appuis = ✗. Touche « Arrêter et voir le bilan » quand tu veux faire le point.",
+ q:"Réponds à voix haute AVANT d'afficher la réponse. Puis sois honnête : « Je savais » ou « À revoir ». Les questions ratées partent dans 📕 Mes erreurs.",
+ end:"Ton % = phrases dites ÷ phrases attendues. En rouge : ce que tu as oublié. Regarde la vidéo 🎬 sous chaque épreuve ratée, puis recommence. Tout est gardé dans 📕 Mes erreurs.",
+ errs:"Ici s'accumule tout ce que tu as oublié (✗) et les questions ratées. ×2, ×3 = oublié plusieurs fois. Quand tu réussis une phrase, son compteur baisse. 🎯 Retravailler relance tes erreurs, 🧹 Effacer vide le carnet.",
+ exam:"Un téléphone pour deux : l'examinateur le tient, le candidat passe l'oral sans voir l'écran. Écrivez vos prénoms (⇅ pour les échanger), choisissez l'oral et lancez. L'historique garde les résultats de chacun.",
+ exep:"Lisez la situation au candidat (📢). Donnez vos répliques de PNC 2 (🎭) au bon moment. Cochez en direct : 1 appui = ✓ fait, 2 = ✗ oublié, 3 = ⚠ dans le désordre. En bas : les critères de la DGAC, et ⛔ en cas de mise en danger.",
+ exq:"Posez la question au candidat. La réponse attendue est affichée : touchez ✓ ou ✗.",
+ exend:"Bilan du candidat : % d'étapes faites, oublis, désordre et critères. 🔄 Inverser les rôles : l'examinateur devient candidat, avec les mêmes épreuves ou un nouveau tirage.",
+ slot:"Tire le manche : une procédure, une variable et un défi tombent. Déroule la procédure à voix haute, puis coche ce que tu as dit. Le slot a son propre carnet (bouton « Erreurs »). La porte « Retour » te ramène au menu."};
+function ctx(){if(document.getElementById('slotov'))return 'slot';if(VIEW!=='act')return VIEW;if(!R)return 'home';const it=R.items[R.i];if(!it)return R.exam?'exend':'end';if(R.exam)return it.kind==='q'?'exq':'exep';return it.kind==='q'?'q':R.inf?'inf':'ep'}
+let HT=null,HOPEN=false;const HSK='ccap-help-seen';let HSEEN={};try{HSEEN=JSON.parse(localStorage.getItem(HSK)||'{}')}catch(e){}
+function bulbHint(){const b=document.getElementById('bulb');b.classList.remove('hint');if(!HSEEN[ctx()]){void b.offsetWidth;b.classList.add('hint')}}
+function helpOpen(){const k=ctx(),txt=HELP[k]||HELP.home,box=document.getElementById('help'),el=document.getElementById('ht'),b=document.getElementById('bulb');HSEEN[k]=1;try{localStorage.setItem(HSK,JSON.stringify(HSEEN))}catch(e){}
+ clearInterval(HT);HOPEN=true;b.classList.add('on');b.classList.remove('hint');box.hidden=false;box.classList.remove('out');el.textContent='';el.classList.add('typing');let i=0;
+ HT=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(HT);el.classList.remove('typing')}},16);el.onclick=()=>{clearInterval(HT);el.textContent=txt;el.classList.remove('typing')}}
+function helpClose(now){const box=document.getElementById('help'),el=document.getElementById('ht'),b=document.getElementById('bulb');clearInterval(HT);HOPEN=false;b.classList.remove('on');
+ if(now||box.hidden){box.hidden=true;return}el.classList.add('typing');let s=el.textContent;HT=setInterval(()=>{s=s.slice(0,Math.max(0,s.length-6));el.textContent=s;if(!s){clearInterval(HT);box.classList.add('out');setTimeout(()=>{box.hidden=true;box.classList.remove('out')},180)}},10)}
 function ask(ic,title,sub,yes){if(document.getElementById('qbox'))return;const q=document.createElement('div');q.id='qbox';q.style.position='fixed';q.style.zIndex=80;
  q.innerHTML=`<div class="qin"><div class="qic">${ic}</div><b>${title}</b><span>${sub}</span><div class="qbt"><button id="qno">Non</button><button id="qyes">Oui</button></div></div>`;document.body.appendChild(q);
  document.getElementById('qno').onclick=()=>q.remove();document.getElementById('qyes').onclick=()=>{q.remove();yes()}}
@@ -444,7 +476,7 @@ function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='
   <div class="tip">${X?'<span>👆 1× ✓ fait</span><span>2× ✗ oublié</span><span>3× ⚠ dans le désordre</span>':'<span>🎬 Fais l\'épreuve en disant tout à voix haute</span><span>🗣️ à dire</span><span>🖐️ geste</span><span>👆 1× ✓ · 2× ✗ oublié</span>'}</div>`;
   it.lines.forEach((l,k)=>{if(k>=it.shown)return;if(it.heads[k]!=null){const hh=it.heads[k],c=HCOL(hh);h+=`<div class="stp" style="--h:${c}">${hh}</div>`}if(k===it.evoAt)h+=`<div class="evo">${X?'📢 Annoncez au candidat : ':'↳ L\'examinateur annonce : '}${it.evo.t}</div>`;const v=it.st[k];
    const act=l[0]==='!',txt=act?l.slice(1):l,sp=!act&&txt.includes('«');h+=`<div class="ln ${v===1?'ok':v===2?'ko':v===3?'ds':''} ${act?'act':''}" data-l="${k}"><span class="n">${k+1}</span><span class="bx">${v===1?'✓':v===2?'✗':v===3?'⚠':''}</span><span class="ic">${act?'🖐️':sp?'🗣️':''}</span><span>${txt}</span></div>`});
-  if(it.shown<it.lines.length)h+=`<div class="hid">${it.lines.length-it.shown} phrase(s) cachée(s)</div>`;
+  if(it.shown<it.lines.length)h+=`<div class="hid">🙈 ${it.lines.length-it.shown} phrase(s) cachée(s) · <b>à réciter</b></div>`;
   if(X)h+=`<div class="critb"><b>Critères de la DGAC</b> <span>(manuel p. 1)</span>${CRIT.map(([k,l])=>`<button class="cr ${it.crit[k]?'on':''}" data-c="${k}">${it.crit[k]?'✓':'○'} ${l}</button>`).join('')}<button class="cr el ${it.crit.elim?'on':''}" data-c="elim">⛔ Mise en danger = éliminatoire</button></div>`;
   $('#m').innerHTML=h;
   if(X){$('#f').innerHTML=`<button class="p" data-a="go">${R.i<R.items.length-1?'Suivant →':'Voir le bilan'}</button>`;return}
@@ -456,7 +488,7 @@ function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='
   $('#m').innerHTML=h;
   $('#f').innerHTML=it.show?(X?`<button class="r" data-a="qko">✗ Faux / incomplet</button><button class="g" data-a="qok">✓ Bonne réponse</button>`:`<button class="r" data-a="qko">✗ À revoir</button><button class="g" data-a="qok">✓ Je savais</button>`):`<button class="p" data-a="qshow">Voir la réponse</button>`;
  }}
-function end(){stopChrono();R.items.forEach(record);if(!R.counted){H.sessions++;R.counted=1;hsave()}const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,h='';
+function end(){setTimeout(bulbHint,60);stopChrono();R.items.forEach(record);if(!R.counted){H.sessions++;R.counted=1;hsave()}const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,h='';
  R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);ok+=d;tot+=n;
    h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${d} / ${n}</span></h3>${miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>${vidBlock(it.e,it,'miss')}`:''}</div>`}
   else{tot++;if(it.st===1)ok++;h+=`<div class="res"><h3>❓ ${it.q[0]}<span style="color:${it.st===1?'var(--gr)':'var(--rd)'}">${it.st===1?'✓':'✗'}</span></h3>${it.st===1?'':`<ul style="color:#ddd"><li>${it.q[1]}</li></ul>`}</div>`}});
@@ -486,7 +518,8 @@ document.addEventListener('click',ev=>{
 });
 document.getElementById('menu').onclick=e=>{e.stopPropagation();const d=document.getElementById('dd');d.hidden=!d.hidden};
 document.addEventListener('click',e=>{if(!e.target.closest('#dd,#menu'))document.getElementById('dd').hidden=true},true);
-document.getElementById('door').onclick=()=>ask('🚪','Êtes-vous sûr de vouloir quitter ?','Tu reviens au menu d\'accueil.',()=>homeV());
+document.getElementById('bulb').onclick=e=>{e.stopPropagation();HOPEN?helpClose():helpOpen()};document.getElementById('hx').onclick=()=>helpClose();
+document.getElementById('door').onclick=()=>ask(DOORI,'Êtes-vous sûr de vouloir quitter ?','Tu reviens au menu d\'accueil.',()=>homeV());
 homeV();
 </script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
