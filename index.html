@@ -65,6 +65,19 @@ main{padding:14px;max-width:720px;margin:0 auto}
 #m>*{animation:rise .35s both}#m>*:nth-child(2){animation-delay:.04s}#m>*:nth-child(3){animation-delay:.08s}#m>*:nth-child(4){animation-delay:.12s}#m>*:nth-child(5){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .foot:empty{display:none}
+.vcard{margin:0 0 12px;border-radius:18px;padding:12px;background:linear-gradient(135deg,#ef444426,#f9731614 55%,var(--card));border:1px solid #f8717166;position:relative;overflow:hidden}
+.vcard.miss{margin-top:10px}
+.vcard .vh b{display:block;font-size:15.5px;color:#fff}.vcard .vh span{font-size:12.5px;color:#fecaca}
+.vthumbs{display:flex;gap:10px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}.vthumbs::-webkit-scrollbar{display:none}
+.vt{flex:0 0 auto;width:min(200px,62vw);border:0;background:none;color:var(--tx);text-align:left;padding:0;cursor:pointer}
+.vt .th{display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;background:#000 center/cover;border:1px solid #ffffff26;position:relative;transition:transform .2s,box-shadow .2s}
+.vt .th i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ef4444;color:#fff;font-size:18px;box-shadow:0 4px 18px #000a;transition:transform .2s}
+.vt:hover .th{transform:translateY(-2px);box-shadow:0 10px 24px -8px #ef4444}.vt:hover .th i{transform:scale(1.12)}
+.vt .vn{display:block;font-size:12.5px;font-weight:700;margin-top:5px;color:#fde2e2}
+#vov{position:fixed;inset:0;z-index:90;background:#000c;backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px;animation:fade .2s}
+.vbox{width:min(900px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:pop .25s cubic-bezier(.2,1.4,.4,1)}
+.vtop{display:flex;align-items:center;gap:10px;padding:10px 12px}.vtop b{flex:1;color:#fff;font-size:15px}.vtop button{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:10px;width:36px;height:34px;cursor:pointer;font-size:16px}
+.vbox .yt{margin:0;border-radius:0}
 .ln.ds{background:#fbbf2420;border-color:#fbbf2477}.ln.ds .bx{background:var(--yl);border-color:var(--yl);color:#3a2a00}
 .exbar{display:inline-block;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin-bottom:10px}.exbar b{color:#fff}
 .pnc2{background:#22d3ee14;border:1px solid #22d3ee55;border-radius:16px;padding:12px 14px;margin-bottom:12px}.pnc2 b{color:#a5f3fc}.pnc2 ul{margin:6px 0 0 18px;font-size:14px;color:#d8f6fb}.pnc2 li{margin:3px 0}
@@ -361,7 +374,7 @@ function exEnd(){stopChrono();const s=Math.floor((Date.now()-T0)/1000);let ok=0,
    const miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m),dis=it.lines.filter((_,k)=>it.st[k]===3).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);
    h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${it.crit.elim?'⛔':Math.round(100*(d+ds)/n)+' %'}</span></h3>
    <div class="crits">${CRIT.map(([k,l])=>`<span class="${it.crit[k]?'y':'n'}">${it.crit[k]?'✓':'✗'} ${l.split(' (')[0]}</span>`).join('')}</div>
-   ${miss.length?`<div class="lbl r">✗ Oublié</div><ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}${dis.length?`<div class="lbl y">⚠ Dans le désordre</div><ul style="color:#fde68a">${dis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`}
+   ${miss.length?`<div class="lbl r">✗ Oublié</div><ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}${miss.length||dis.length?vidBlock(it.e,it,'miss'):''}${dis.length?`<div class="lbl y">⚠ Dans le désordre</div><ul style="color:#fde68a">${dis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`}
   else{tot++;if(it.st===1)ok++;h+=`<div class="res"><h3>❓ ${it.q[0]}<span style="color:${it.st===1?'var(--gr)':'var(--rd)'}">${it.st===1?'✓':'✗'}</span></h3>${it.st===1?'':`<ul style="color:#ddd"><li>${it.q[1]}</li></ul>`}</div>`}});
  const pct=tot?Math.round(100*ok/tot):0;
  if(!R.saved){H.people=H.people||{};const ca=R.exam.ca||'Candidat';(H.people[ca]=H.people[ca]||[]).push({date:Date.now(),pct,elim,titre:R.title==='Oral blanc complet'?'Oral blanc':R.items[0].e?.t||'Épreuve',ex:R.exam.ex,sec:s});hsave();R.saved=1}
@@ -387,7 +400,7 @@ function errsV(){stopChrono();$('#chrono').style.display='none';R=null;setHead('
  const fmt=l=>l[0]==='!'?'🖐️ '+l.slice(1):'🗣️ '+l;
  $('#m').innerHTML=`<div class="errbar"><div><b>📕 Mes erreurs</b><span>${n?n+' erreur(s) à retravailler':'Aucune erreur pour l\'instant'}</span></div>${n?'<button data-a="clrerr">🧹 Effacer</button>':''}</div>
  ${n?'':'<div class="hid">Fais des épreuves et marque ✗ ce que tu oublies : tout arrive ici.</div>'}
- ${eps.map(x=>`<div class="res"><h3>${x.e.t}<span>${(H.ep[x.e.id]||{}).last??'—'} %</span></h3><ul>${x.m.map(([l,c])=>`<li>${fmt(l)}${c>1?` <b style="color:var(--rd)">×${c}</b>`:''}</li>`).join('')}</ul><div style="margin-top:8px"><button class="vb" data-e="${x.e.id}">↻ Refaire cette épreuve</button></div></div>`).join('')}
+ ${eps.map(x=>`<div class="res"><h3>${x.e.t}<span>${(H.ep[x.e.id]||{}).last??'—'} %</span></h3><ul>${x.m.map(([l,c])=>`<li>${fmt(l)}${c>1?` <b style="color:var(--rd)">×${c}</b>`:''}</li>`).join('')}</ul>${vidBlock(x.e,{},'miss')}<div style="margin-top:8px"><button class="vb" data-e="${x.e.id}">↻ Refaire cette épreuve</button></div></div>`).join('')}
  ${qs.length?`<div class="sec">Questions ratées</div>`+qs.map(q=>`<div class="res"><h3>❓ ${q[0]}</h3><ul style="color:#ddd"><li>${q[1]}</li></ul></div>`).join(''):''}`;
  $('#f').innerHTML=n?`<button class="p" data-a="weak">🎯 Retravailler mes erreurs</button>`:''}
 function confirmReset(){const b=document.getElementById('rst');if(b.dataset.c){return true}b.dataset.c=1;b.textContent='Appuie encore pour tout effacer';setTimeout(()=>{if(b){delete b.dataset.c;b.textContent='Remettre à zéro'}},3000);return false}
@@ -413,8 +426,11 @@ function homeV(){setHead('home');stopChrono();$('#chrono').style.display='none';
  `;
  $('#f').innerHTML='';document.body.style.paddingBottom='24px'}
 function ytUrl(id){return location.protocol.startsWith('http')?`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`:`https://vaultex13.github.io/revision-cca-pratique/lecteur.html?v=${id}&autoplay=1`}
-function vidBlock(e,it){const V=VIDEOS[e.id];if(!V)return '';
- return `<div class="vids">${V.map((v,k)=>`<button class="vb ${it.vid===k?'on':''}" data-v="${k}">▶ ${v[0]}</button>`).join('')}</div>${it.vid!=null?`<div class="yt"><iframe src="${ytUrl(V[it.vid][1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:''}`}
+function vidBlock(e,it,mode){const V=VIDEOS[e.id];if(!V)return '';
+ const tt=mode==='miss'?'🎬 Revois la vidéo pour corriger tes oublis':'🎬 Besoin d\'un coup de pouce ?',sub=mode==='miss'?'Regarde comment c\'est fait, puis refais l\'épreuve.':'Un doute sur un geste ou sur l\'ordre ? Regarde la démonstration d\'Aero School.';
+ return `<div class="vcard${mode==='miss'?' miss':''}"><div class="vh"><b>${tt}</b><span>${sub}</span></div><div class="vthumbs">${V.map(v=>`<button class="vt" data-yt="${v[1]}" data-yn="${v[0].replace(/"/g,'&quot;')}"><span class="th" style="background-image:url(https://i.ytimg.com/vi/${v[1]}/mqdefault.jpg)"><i>▶</i></span><span class="vn">${v[0]}</span></button>`).join('')}</div></div>`}
+function openVid(id,name){const o=document.createElement('div');o.id='vov';o.innerHTML=`<div class="vbox"><div class="vtop"><b>🎬 ${name}</b><button id="vclose">✕</button></div><div class="yt"><iframe src="${ytUrl(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>`;document.body.appendChild(o);
+ const c=()=>o.remove();document.getElementById('vclose').onclick=c;o.onclick=e=>{if(e.target===o)c()}}
 function HCOL(h){return h[0]==='①'?'#60a5fa':h[0]==='②'?'#ff6b7a':h[0]==='③'?'#34d399':h[0]==='④'?'#c084fc':h.startsWith('Install')?'#c084fc':'#fbbf24'}
 const CATC={RCP:'#ff6b7a',Inconscient:'#60a5fa',Malaise:'#fbbf24',Obstruction:'#22d3ee',Soins:'#fb923c',Fractures:'#a78bfa',Écharpes:'#f472b6',Gestes:'#34d399',Pouls:'#f59e0b'};
 function dots(){if(R.inf){let ok=0,tot=0;R.items.slice(0,R.i).forEach(it=>{if(it.kind==='q'){tot++;if(it.st===1)ok++}else{tot+=it.lines.length;ok+=Object.values(it.st).filter(v=>v===1).length}});return `<div class="tip"><span>♾️ ${R.i} faite(s)</span>${tot?`<span>✓ ${Math.round(100*ok/tot)} %</span>`:''}<span data-a="stop" style="cursor:pointer;color:var(--rd);font-weight:800">■ Arrêter et voir le bilan</span></div>`}return `<div class="dots">${R.items.map((it,k)=>`<i class="${k<R.i?'d':k===R.i?'c':''}"></i>`).join('')}</div>`}
@@ -422,7 +438,8 @@ function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='
  const lbl=R.inf?`∞ · n° ${R.i+1}`:R.items.length>1?`${R.i+1} / ${R.items.length}`:'Épreuve';
  if(it.kind==='ep'){const e=it.e;
   const matX=!e.mat?'':e.mat.startsWith('AVEC')?'🤐 Ne dites rien sur le DSA (= le DSA est là)':e.mat.includes('Il n')?'📢 Annoncez : « Il n\'y a pas de DSA »':'Pas de DSA pour le nourrisson';
-  let h=(X?`<div class="exbar">🧑‍⚖️ ${X.ex||'Examinateur'} → 🎓 <b>${X.ca||'Candidat'}</b></div>`:'')+dots()+`<div class="hero" style="--cc:${CATC[e.cat]||'#ff9a4d'}"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div>${X?'':vidBlock(e,it)}<div class="sc">${X?`<b>📢 À lire au candidat :</b> « ${it.sc} »${matX?`<br><b>🔧</b> <span style="font-weight:800">${matX}</span>`:''}`:`<b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}`}</div></div>
+  let h=(X?`<div class="exbar">🧑‍⚖️ ${X.ex||'Examinateur'} → 🎓 <b>${X.ca||'Candidat'}</b></div>`:'')+dots()+`<div class="hero" style="--cc:${CATC[e.cat]||'#ff9a4d'}"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div><div class="sc">${X?`<b>📢 À lire au candidat :</b> « ${it.sc} »${matX?`<br><b>🔧</b> <span style="font-weight:800">${matX}</span>`:''}`:`<b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}`}</div></div>
+  ${X?'':vidBlock(e,it)}
   ${X&&PNC2[e.id]&&PNC2[e.id].length?`<div class="pnc2"><b>🎭 Vos répliques de PNC 2</b><ul>${PNC2[e.id].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
   <div class="tip">${X?'<span>👆 1× ✓ fait</span><span>2× ✗ oublié</span><span>3× ⚠ dans le désordre</span>':'<span>🎬 Fais l\'épreuve en disant tout à voix haute</span><span>🗣️ à dire</span><span>🖐️ geste</span><span>👆 1× ✓ · 2× ✗ oublié</span>'}</div>`;
   it.lines.forEach((l,k)=>{if(k>=it.shown)return;if(it.heads[k]!=null){const hh=it.heads[k],c=HCOL(hh);h+=`<div class="stp" style="--h:${c}">${hh}</div>`}if(k===it.evoAt)h+=`<div class="evo">${X?'📢 Annoncez au candidat : ':'↳ L\'examinateur annonce : '}${it.evo.t}</div>`;const v=it.st[k];
@@ -441,12 +458,12 @@ function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='
  }}
 function end(){stopChrono();R.items.forEach(record);if(!R.counted){H.sessions++;R.counted=1;hsave()}const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,h='';
  R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);ok+=d;tot+=n;
-   h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${d} / ${n}</span></h3>${miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`}
+   h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${d} / ${n}</span></h3>${miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>${vidBlock(it.e,it,'miss')}`:''}</div>`}
   else{tot++;if(it.st===1)ok++;h+=`<div class="res"><h3>❓ ${it.q[0]}<span style="color:${it.st===1?'var(--gr)':'var(--rd)'}">${it.st===1?'✓':'✗'}</span></h3>${it.st===1?'':`<ul style="color:#ddd"><li>${it.q[1]}</li></ul>`}</div>`}});
- $('#m').innerHTML=`<div class="hero" style="text-align:center"><div class="k">${R.title} terminé${T0&&R.title!=='Questions de cours'?' · '+Math.floor(s/60)+' min '+String(s%60).padStart(2,'0'):''}</div><div class="score">${tot?Math.round(100*ok/tot):0} %</div><div class="src">${ok} / ${tot} éléments dits ou sus · en rouge : ce qui a été oublié</div></div>`+h;
+ $('#m').innerHTML=`<div class="hero" style="text-align:center"><div class="k">✓ Terminé · ${R.title}${T0&&R.title!=='Questions de cours'?' · '+Math.floor(s/60)+' min '+String(s%60).padStart(2,'0'):''}</div><div class="score">${tot?Math.round(100*ok/tot):0} %</div><div class="src">${ok} / ${tot} éléments dits ou sus · en rouge : ce qui a été oublié</div></div>`+h;
  $('#f').innerHTML=`<button data-a="home">⌂ Accueil</button><button class="p" data-a="${R.title==='Questions de cours'?'quiz':R.inf?'inf':'oral'}">Recommencer</button>`}
 document.addEventListener('click',ev=>{
- const vb=ev.target.closest('[data-v]');if(vb&&R){const it=R.items[R.i];const k=+vb.dataset.v;it.vid=it.vid===k?null:k;const y=scrollY;show();scrollTo(0,y);return}
+ const vt=ev.target.closest('[data-yt]');if(vt){openVid(vt.dataset.yt,vt.dataset.yn);return}
  const a=ev.target.closest('[data-a]')?.dataset.a, e=ev.target.closest('[data-e]'), l=ev.target.closest('[data-l]');
  if(e){single(ALL.find(x=>x.id===e.dataset.e));return}
  if(l&&R){const it=R.items[R.i];const k=+l.dataset.l;it.st[k]=((it.st[k]||0)+1)%(R.exam?4:3);if(!it.st[k])delete it.st[k];const y=scrollY;show();if(R.exam)scrollTo(0,y);else window.scrollTo(0,document.body.scrollHeight);return}
