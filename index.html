@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="fr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0e1a">
+<title>CCAP Secourisme</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CCAP Secourisme">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--a:#ff9a4d;--a2:#ff6b7a;--rd:#ff6b7a;--gr:#34d399;--yl:#fbbf24;--bg:#0b0e1a;--card:#151a2e;--card2:#1b2140;--line:#262c4a;--tx:#eef0fa;--mut:#959bbd}
+body{font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,Inter,sans-serif;color:var(--tx);font-size:16px;line-height:1.45;min-height:100vh;padding-bottom:110px;
+ background:radial-gradient(1100px 500px at 110% -10%,#ff8a3d26,transparent 60%),radial-gradient(900px 420px at -20% 15%,#3b82f622,transparent 60%),var(--bg);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;padding:12px 14px;background:rgba(11,14,26,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;flex:none;box-shadow:0 4px 14px #ff8a3d44;object-fit:cover}
+header .tt{flex:1;font-weight:800;font-size:17px;line-height:1.15}header .tt small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+.chip{font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.home{border:0;background:none;color:var(--mut);font-size:20px;padding:2px 4px}
+main{padding:14px;max-width:720px;margin:0 auto}
+.big{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.big:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c,#8fa3ff) 0%,transparent 55%);opacity:.18}
+.big .e{font-size:26px;display:block;margin-bottom:4px;position:relative}.big b{font-size:18px;display:block;position:relative;color:#fff}.big span{font-size:13px;color:var(--mut);position:relative;display:block;margin-top:2px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;margin:18px 4px 8px}
+.list button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:11px 13px;margin-bottom:6px;font-size:15px;font-weight:700}
+.list button small{margin-left:auto;font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
+.hero{border-radius:20px;padding:16px;margin-bottom:12px;background:linear-gradient(135deg,#8fa3ff40,var(--card) 70%);border:1px solid #8fa3ff55}
+.hero .k{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--a);text-transform:uppercase}
+.hero h2{font-size:21px;font-weight:800;margin:3px 0 4px;color:#fff;letter-spacing:-.01em}
+.hero .src{font-size:12px;color:var(--mut);font-weight:600}
+.sc{margin-top:10px;background:#0b0e1a88;border-radius:14px;padding:11px 12px;font-size:15px;border-left:3px solid var(--yl)}
+.sc b{color:var(--yl)}
+.dots{display:flex;gap:5px;margin:0 0 12px;flex-wrap:wrap}.dots i{height:6px;flex:1;min-width:14px;border-radius:99px;background:#ffffff18}.dots i.d{background:var(--gr)}.dots i.c{background:var(--a)}
+.ln{display:flex;gap:11px;align-items:flex-start;padding:12px;border-radius:14px;margin-bottom:7px;background:var(--card);border:1px solid var(--line);cursor:pointer;user-select:none;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.ln .bx{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #4b527e;display:grid;place-items:center;font-weight:900;font-size:14px}
+.ln .n{flex:none;font-size:11px;font-weight:800;color:#5d6493;width:16px;text-align:right;margin-top:5px}
+.ln.ok{background:#34d39920;border-color:#34d39966}.ln.ok .bx{background:var(--gr);border-color:var(--gr);color:#06281b}
+.ln.ko{background:#ff6b7a20;border-color:#ff6b7a77}.ln.ko .bx{background:var(--rd);border-color:var(--rd);color:#fff}
+.ln .ic{flex:none;font-size:15px;margin-top:2px;width:18px}
+.ln.act{background:#ffffff06;border-style:dashed}.ln.act span:last-child{color:#c3c8e4;font-style:italic}
+.vids{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.vb{border:1px solid #ff6b7a66;background:#ff6b7a1f;color:#ffd0d5;border-radius:99px;padding:6px 11px;font-weight:800;font-size:12.5px}.vb.on{background:#ff6b7a;color:#fff}
+.yt{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.exam{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:20px;padding:16px;margin-bottom:10px;background:linear-gradient(135deg,#ff8a3d33,var(--card) 65%);border:1px solid #ff8a3d55}
+.exam .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb27a}.exam .jj{font-size:40px;font-weight:900;color:#fff;line-height:1.05}
+.kpis{display:flex;gap:12px;text-align:center}.kpis b{display:block;font-size:17px;color:#fff}.kpis span{font-size:10.5px;color:var(--mut);font-weight:700;line-height:1.1;display:block;max-width:58px}
+.sure{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 2px 12px}.sure b{color:#fff}.sure span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--tx);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .big{margin:0}.grid2 .big b{font-size:16px}
+.hero2 b{font-size:20px!important}
+.rst{border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:7px 14px;font-weight:700;font-size:12.5px}
+#slotov{position:fixed;inset:0;z-index:50;background:#000}#slotov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#slotx{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:99px;padding:10px 18px;font-weight:800;background:rgba(11,14,26,.88);color:#fff;border:1px solid #ffffff33;backdrop-filter:blur(10px)}
+.hid{padding:14px;border-radius:14px;border:1px dashed #4b527e;color:var(--mut);text-align:center;font-weight:700;margin-bottom:7px}
+.evo{margin:14px 0 8px;font-weight:800;color:var(--yl);font-size:14px}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;animation:in .25s}
+.ans b{color:#fff}.ans .s{display:block;margin-top:8px;font-size:12px;color:var(--mut)}
+.q{font-size:20px;font-weight:800;color:#fff;margin:4px 0 2px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;background:rgba(11,14,26,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #ffffff10}
+.foot button{flex:1;border:0;border-radius:14px;padding:13px 8px;font-weight:800;font-size:14.5px;color:var(--tx);background:var(--card);border:1px solid var(--line)}
+.foot .p{background:linear-gradient(135deg,var(--a),var(--a2));color:#0b0e1a;border:0;box-shadow:0 6px 18px #8fa3ff55}
+.foot .g{background:var(--gr);color:#06281b;border:0}.foot .r{background:var(--rd);color:#fff;border:0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:8px}
+.res h3{font-size:15.5px;display:flex;justify-content:space-between;gap:8px}.res h3 span{font-size:13px;color:var(--mut);white-space:nowrap}
+.res ul{margin:7px 0 0 18px;font-size:14px;color:#ffc2c8}.res li{margin:3px 0}
+.score{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tip{font-size:12.5px;color:var(--mut);margin:4px 2px 12px;display:flex;gap:6px;flex-wrap:wrap}.tip span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+</style></head><body>
+<header><img class="logo" src="icon-192.png" alt=""><div class="tt">CCAP Secourisme<small>CCA blanc · ce qui doit être dit</small></div><span class="chip" id="chrono" style="display:none">⏱ 0:00</span><button class="home" id="home" title="Accueil">⌂</button></header>
+<main id="m"></main><div class="foot" id="f"></div>
+<script>
+// Oral blanc secourisme — ce qui doit être DIT, d'après les fiches J1/J2 et le manuel (pages imprimées)
+const CONSC = ['« Monsieur / Madame, m\'entendez-vous ? Que s\'est-il passé ? »', '« Serrez-moi la main. » (je tiens sa main et je secoue doucement l\'épaule)', '« Ouvrez les yeux. »'];
+const LVA = ['« Je libère les voies aériennes : je desserre col, cravate et ceinture, je bascule la tête en arrière et j\'élève le menton. »', '« J\'ouvre la bouche : rien dans la bouche. »'];
+const MAINS = '« Mes mains sont lavées, mon plateau est désinfecté. »';
+const PARA = ['« Je donne du paracétamol. » (procédure paracétamol)'];
+const TETA = '« Êtes-vous à jour de votre vaccin antitétanique ? » (sinon : sérum antitétanique à l\'arrivée)';
+const SURV = (p) => '« Je surveille toutes les 5 minutes : conscience, coloration, pouls ' + p + ' sur 1 minute (fréquence, rythme, amplitude), respiration sur 1 minute (fréquence, rythme, amplitude) et tension artérielle. »';
+const FRA = (q, nom) => ['« Je compare avec l\'autre membre : je constate une déformation, un œdème, une ecchymose et l\'absence de plaie. »', '« À la palpation douce, la douleur est exquise. »', '« ' + q + ' » → impotence fonctionnelle totale', '« Je suspecte une fracture fermée ' + nom + '. »', '« Faites alerter le responsable de cabine. »'];
+
+const EVO = [
+  { t: 'Évolution ① : toujours inconscient, ne respire pas', s: ['« Je continue la RCP. »', '« Je continue sauf si : reprise des fonctions vitales, analyse ou choc du DSA, relais par un autre PNC, relais par les secours à l\'arrivée, ordre d\'un médecin passager avec sa carte professionnelle, ou ordre du SAMU aéro par radio. »'] },
+  { t: 'Évolution ② : inconscient, il respire', s: ['« Il est … heure TU : reprise de la respiration. »', '« Je le mets en PLS. »', '« Je lui donne de l\'oxygène à 4 litres par minute et je le couvre. »', '« Je laisse le DSA branché : il analyse toutes les 2 minutes. »', SURV('')] },
+  { t: 'Évolution ③ : conscient, il respire', s: ['« Il est … heure TU : reprise de la respiration et de la conscience. »', '« Je le laisse là où il se trouve, en décubitus dorsal, avec un coussin sous la tête. »', '« Je lui donne de l\'oxygène à 4 litres par minute et je le couvre. »', '« Je laisse le DSA branché : il analyse toutes les 2 minutes. »', SURV('')] },
+];
+
+const RCP_AVEC = { id: 'rcpa', cat: 'RCP', t: 'RCP adulte AVEC DSA', src: 'Fiche J1 p. 2 · manuel p. 54-59 · consignes du formateur',
+  scs: ['Un homme d\'une cinquantaine d\'années s\'effondre dans l\'allée en allant aux toilettes.', 'Une passagère d\'environ 40 ans s\'écroule devant le galley.', 'Un passager âgé est retrouvé allongé au sol près des toilettes.', 'Une femme s\'effondre dans l\'allée pendant le service.', 'Un homme s\'écroule en se levant de son siège, rangée 14.'], mat: 'AVEC DSA · l\'examinateur (PNC 2) ne dit rien → le DSA est là',
+  s: [...CONSC, '« Le PAX est inconscient. »', '« Faites alerter le CDB, apportez-moi le DSA, l\'oxygène et le BAVU. »', '« Je déshabille le PAX. »', ...LVA,
+    '« Je fais un bilan respiratoire sur 10 secondes : je regarde, j\'écoute, je sens. Le PAX ne respire pas. »', '« Il est … heure TU. »',
+    '!Massage cardiaque en continu : 2 mains, milieu du sternum, 5 à 6 cm, 100 à 120 / min',
+    '!Le DSA arrive : le PNC 2 me le donne en mains propres (et annonce l\'O₂)',
+    '« Prenez le relais des compressions thoraciques. »',
+    '!J\'installe le DSA : matériel à la tête du PAX · je sors les électrodes · homme : raser + sécher / femme : soutien-gorge + sécher · électrodes posées · j\'allume le DSA (ON/OFF)',
+    '« Analyse du DSA en cours, ne touchez pas le PAX. »',
+    '« Choc conseillé : attention, je vais choquer. »',
+    '« Attention, je choque ! » (juste avant d\'appuyer sur le bouton rouge, personne ne touche le PAX)',
+    '« Reprenez 30 compressions thoraciques. »',
+    '!J\'installe le BAVU pendant les 30 compressions (avoir fini avant la fin des 30)',
+    '« Mon BAVU est connecté à l\'O₂. »',
+    '!BAVU placé en LVA, masque bien plaqué (étanche) · rien dans la bouche',
+    '!À la fin des 30 compressions : 2 insufflations · 30 / 2 jusqu\'à la 2ᵉ analyse',
+    '« Écartez-vous, ne touchez pas le PAX. » (2ᵉ analyse)',
+    '!Le DSA annonce : choc non conseillé',
+    '« Faites un bilan respiratoire sur 10 secondes. »',
+    '!Le PNC 2 fait la LVA et le bilan : « Le PAX ne respire pas »',
+    '« Reprenez 30 compressions thoraciques. »',
+    '!On continue 30 / 2 jusqu\'à ce que l\'examinateur dise « merci »'] };
+const RCP_SANS = { id: 'rcps', cat: 'RCP', t: 'RCP adulte SANS DSA', src: 'Fiche J1 p. 2 · manuel p. 60',
+  scs: ['Un homme d\'une cinquantaine d\'années s\'effondre dans l\'allée en allant aux toilettes.', 'Une passagère d\'environ 40 ans s\'écroule devant le galley.', 'Un passager âgé est retrouvé allongé au sol près des toilettes.', 'Une femme s\'effondre dans l\'allée pendant le service.', 'Un homme s\'écroule en se levant de son siège, rangée 14.'], mat: 'SANS DSA · l\'examinateur annonce : « Il n\'y a pas de DSA »',
+  s: [...CONSC, '« Le PAX est inconscient. »', '« Faites alerter le CDB, apportez-moi le DSA, l\'oxygène et le BAVU. »', '« Je déshabille le PAX. »', ...LVA,
+    '« Je fais un bilan respiratoire sur 10 secondes : le PAX ne respire pas. »', '« Il est … heure TU. »',
+    '« 30 compressions : 2 mains, au milieu du sternum, 5 à 6 cm, 100 à 120 par minute. »', '« 2 insufflations : je libère les voies aériennes, je pince le nez, jusqu\'au soulèvement du thorax. »',
+    '« Après 5 séries, je refais un bilan respiratoire sur 10 secondes, en libérant les voies aériennes. »'], evo: true };
+
+const EPREUVES = [
+  { id: 'rcpe', cat: 'RCP', t: 'RCP enfant (1 à 8 ans)', src: 'Fiche J1 p. 2 · manuel p. 61-62', scs: ['Un enfant de 5 ans ne réagit plus dans les bras de sa mère.', 'Une fillette de 3 ans est retrouvée inconsciente sur son siège.', 'Un garçon de 7 ans s\'effondre dans l\'allée.'], mat: 'SANS DSA · l\'examinateur annonce : « Il n\'y a pas de DSA »',
+    s: [...CONSC, '« L\'enfant est inconscient. »', '« Faites alerter le CDB, apportez le DSA, le BAVU et l\'oxygène. »', '« Je le déshabille. »', ...LVA, '« Bilan respiratoire sur 10 secondes : il ne respire pas. »', '« Il est … heure TU. »',
+      '« Je fais 5 insufflations starters. »', '« 15 compressions : 1 main, 4 cm, 100 à 120 par minute. »', '« 2 insufflations : je pince le nez, 1 volume buccal. »', '« Après 5 séries, bilan respiratoire sur 10 secondes. »'] },
+  { id: 'rcpn', cat: 'RCP', t: 'RCP nourrisson (0 à 1 an)', src: 'Fiche J1 p. 2 · manuel p. 63-64', scs: ['Un bébé de 6 mois ne réagit plus dans les bras de son père.', 'Une maman vous tend son nourrisson de 3 mois, inerte.', 'Un bébé de 10 mois est retrouvé inconscient dans son couffin.'], mat: 'SANS DSA · pas de DSA pour le nourrisson',
+    s: [...CONSC.slice(0, 1), '« Le nourrisson est inconscient. »', '« Faites alerter le CDB et apportez l\'oxygène. » (pas de DSA)', '« Je le déshabille. »', '« Je libère les voies aériennes, tête en position neutre : rien dans la bouche. »', '« Bilan respiratoire sur 10 secondes : il ne respire pas. »', '« Il est … heure TU. »',
+      '« Je fais 5 insufflations starters, bouche et nez. »', '« 15 compressions : 2 doigts, 2 à 3 cm, 100 à 120 par minute. »', '« 2 insufflations bouche et nez, ½ volume buccal. »', '« Après 5 séries, bilan respiratoire sur 10 secondes. »'] },
+  { id: 'pls', cat: 'Inconscient', t: 'Adulte inconscient au siège + PLS', src: 'Fiche J1 p. 4-5 · manuel p. 40-46', sc: 'Un passager assis côté hublot ne répond plus.',
+    s: [...CONSC, '« Le PAX est inconscient. »', '« Faites alerter le CDB, apportez l\'oxygène, le DSA et le BAVU. »',
+      '« Je fais l\'extraction de siège : je libère les 2 sièges voisins, je vérifie que la ceinture est détachée, je relève les accoudoirs et je groupe les pieds vers l\'allée. »',
+      '« Je maintiens bien la tête pour éviter un traumatisme cervical. »', '« Bilan de conscience au sol : il est toujours inconscient. »', '« Je le déshabille. »', ...LVA,
+      '« Bilan respiratoire sur 10 secondes : il respire. »', '« Je le mets en position latérale de sécurité. »', '« Oxygène à 4 litres par minute et je le couvre. »', SURV('carotidien')] },
+  { id: 'malaise', cat: 'Malaise', t: 'Malaise vagal (après extraction)', src: 'Fiche J1 p. 4 · manuel p. 42-43', sc: 'Après l\'extraction de siège, le passager ouvre les yeux et vous répond au sol.',
+    s: ['« Le PAX est conscient : je suspecte un malaise. »', '« Faites alerter le responsable de cabine. »', '« Je l\'installe en décubitus dorsal » (sauf problème respiratoire ou volonté du PAX)', '« Oxygène à 4 litres par minute, je le couvre et je dégrafe col, cravate et ceinture. »',
+      '« Avez-vous des maladies ? Quel âge avez-vous ? Prenez-vous un traitement ? Avez-vous été hospitalisé récemment ? Avez-vous mangé ? » (MATHS)',
+      '« Je recherche les signes aggravants : AVC, douleurs abdominales, infarctus du myocarde. »', SURV('radial'),
+      '« J\'appelle un médecin si : perte de connaissance, fréquence respiratoire inférieure à 10 ou supérieure à 24, tension inférieure à 9 ou supérieure à 16. »'] },
+  { id: 'hyper', cat: 'Malaise', t: 'Crise d\'hyperventilation', src: 'Fiche J1 p. 3 · manuel p. 39', sc: 'Une passagère stressée respire très vite et dit avoir des fourmis dans les mains.',
+    s: ['« J\'observe une respiration rapide, des fourmillements des mains et des crampes. »', '« Je suspecte une crise d\'hyperventilation. »', '« Faites alerter le responsable de cabine. »', '« Je l\'isole et je la calme. »', '« Je lui fais respirer dans un sac vomitoire ou dans un masque à oxygène non branché. »', '« Si ça s\'aggrave : appel médecin. »'] },
+  { id: 'obsp', cat: 'Obstruction', t: 'Obstruction partielle (adulte)', src: 'Fiche J1 p. 3 · manuel p. 47-48', sc: 'Un passager s\'étouffe en mangeant mais tousse et parle.',
+    s: ['« Le PAX peut parler, tousser et respirer : obstruction partielle. »', '« Pas d\'alerte : j\'agis immédiatement. »', '« Toussez ! »', '« Oxygène à 4 litres par minute et avis médical à l\'arrivée. »', '« Si le corps n\'est pas expulsé : je surveille conscience, coloration, pouls radial et respiration sur 1 minute. »'] },
+  { id: 'obst', cat: 'Obstruction', t: 'Obstruction totale (adulte)', src: 'Fiche J1 p. 3 · manuel p. 47-49', sc: 'Un passager porte les mains à son cou, ne peut ni parler ni tousser.',
+    s: ['« Le PAX ne peut ni parler, ni tousser, ni respirer, il porte les mains à son cou et il est cyanosé : obstruction totale. »', '« Pas d\'alerte : j\'agis immédiatement. »',
+      '« Je donne 1 à 5 claques dorsales, entre les omoplates, avec le talon de la main, en le penchant en avant. »', '« Puis 1 à 5 compressions abdominales : poing au-dessus du nombril, je tire en U. »', '« J\'alterne jusqu\'à l\'expulsion, la toux, la reprise de la respiration ou la perte de connaissance. »',
+      '« Ensuite : oxygène à 4 litres par minute et avis médical à l\'arrivée. »', '« S\'il perd connaissance : RCP immédiate en commençant par les compressions, sans bilan. »'] },
+  { id: 'obsn', cat: 'Obstruction', t: 'Obstruction nourrisson', src: 'Manuel p. 50-51', sc: 'Un bébé est agité, bouche grande ouverte, visage écarlate, il ne peut pas crier.',
+    s: ['« Obstruction totale : il ne peut ni crier, ni respirer, ni tousser. »', '« Je le couche à califourchon sur mon avant-bras, tête plus basse que le thorax, sans appuyer sur la gorge. »', '« 1 à 5 claques dorsales entre les omoplates. »',
+      '« Je le retourne entre mes 2 avant-bras, face vers le ciel, tête plus basse : je regarde dans la bouche. »', '« 1 à 5 compressions thoraciques avec 2 doigts sur le sternum. »', '« J\'alterne. Si ça marche : consultation médicale à l\'arrivée. »', '« S\'il devient inconscient : RCP immédiate en commençant par les compressions, sans insufflations starters, 15 compressions et 2 insufflations. »'] },
+  { id: 'plaie', cat: 'Soins', t: 'Plaie simple', src: 'Fiche J2 p. 1 · manuel p. 66-67', sc: 'Une passagère s\'est coupée légèrement la main avec un couvercle.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', '« J\'observe un léger saignement et une plaie peu profonde. »', '« Je suspecte une plaie simple de la main. »', '« Faites alerter le responsable de cabine. »', '« Je prépare mon plateau : gants, sac vomitoire, désinfectant, compresses et le matériel de protection. »', MAINS,
+      '« Je désinfecte la plaie du centre vers l\'extérieur, puis je sèche. »', '« Je protège la plaie » (bandage occlusif, bandage simple, emballage ou pansement)', TETA, '« Je vous déplace côté hublot. »'] },
+  { id: 'hemo', cat: 'Soins', t: 'Hémorragie', src: 'Fiche J2 p. 1 · manuel p. 68-70', sc: 'Un passager saigne abondamment de l\'avant-bras.',
+    s: ['« Saignement abondant qui doit être arrêté immédiatement : hémorragie. »', '« Règle des 3A : j\'appuie, j\'allonge et je fais alerter le CDB. »', '« Plateau : gants, compresses, 1 bande de 5 cm, 2 bandes de 10 cm, 2 épingles. »',
+      '« Je réalise un pansement compressif. » (si ça saigne encore : 2ᵈ pansement + reprise de la compression manuelle)', '« Je ne défais jamais le pansement. »', '« Oxygène à 4 litres par minute et couverture. »',
+      '« Je surveille toutes les 5 minutes : l\'arrêt du saignement, le pouls radial sur 1 minute, la tension, la couleur et la chaleur des extrémités. »'] },
+  { id: 'garrot', cat: 'Soins', t: 'Garrot', src: 'Fiche J2 p. 2 · manuel p. 70-71', sc: 'Lors d\'un crash, un passager a une fracture ouverte qui saigne énormément.',
+    s: ['« Le garrot est exceptionnel : uniquement en cas de crash, section d\'un membre ou fracture ouverte qui saigne beaucoup. »', '« Règle des 2A : j\'allonge et je fais alerter le CDB. »',
+      '« Garrot tourniquet : gants, 2 liens et 1 corps rigide. » (garrot simple : gants + 1 lien)', '« Je le pose entre la plaie et le cœur, un travers de main au-dessus, jamais sur une articulation. »', '« Il est … heure TU : je la note sur le PAX. »', '« Le garrot reste visible et je ne le desserre jamais. »',
+      '« Oxygène à 4 litres par minute et couverture. »', '« Je surveille : l\'arrêt du saignement, le pouls radial, la tension et les signes de choc hypovolémique : sensation de froid, sueurs abondantes. »'] },
+  { id: 'brul', cat: 'Soins', t: 'Brûlure de la main', src: 'Fiche J2 p. 3 · manuel p. 72-73', sc: 'Un passager s\'est renversé du café brûlant sur la main.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', '« J\'observe des rougeurs, des phlyctènes et de la douleur. »', '« Je suspecte une brûlure du 2ᵉ degré de la main. »', '« Faites alerter le responsable de cabine. »',
+      '« Plateau : gants, eau en bouteille, compresses, sac vomitoire, tulle gras, 2 comprimés de paracétamol et le matériel de protection. »', MAINS, '« Je refroidis 10 minutes, je sèche en tamponnant sans percer les phlyctènes et j\'hydrate avec le tulle gras. »',
+      '« Je protège » (emballage ou bandage occlusif)', ...PARA, TETA, '« Je vous déplace côté hublot. »'] },
+  { id: 'fdoigt', cat: 'Fractures', t: 'Fracture fermée du doigt', src: 'Fiche J2 p. 4 · manuel p. 79-80', sc: 'Une passagère s\'est coincé le doigt dans le coffre à bagages.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', ...FRA('Pouvez-vous bouger votre doigt ?', 'du doigt'), '« Plateau : paracétamol, 1 stylo, 1 grande compresse, 1 bande de 5 cm, du sparadrap. »', MAINS, ...PARA,
+      '!Méthode 1 (syndactylie) : compresse entre les 2 doigts, doigt sain collé au doigt fracturé', '!Méthode 2 (attelle rigide) : stylo enroulé dans une compresse, fixé au sparadrap du bout du doigt à la paume',
+      '!Bande de 5 cm : 2 circulaires avec frein autour du poignet', '!Circulaire à la base de l\'ongle, puis « huit » en épis jusqu\'au poignet', '!Finir : 2 circulaires + rabat vers l\'intérieur + sparadrap',
+      '« Je surveille toutes les 15 minutes : couleur, chaleur, sensibilité. »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'fmain', cat: 'Fractures', t: 'Fracture fermée de la main', src: 'Fiche J2 p. 4 · manuel p. 80-81', sc: 'Un passager est tombé sur la main dans l\'allée.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', ...FRA('Pouvez-vous fermer votre main ?', 'de la main'), '« Plateau : paracétamol, 1 revue, 1 écharpe, 1 bande de 7 cm, du sparadrap. »', MAINS, ...PARA,
+      '!Revue pliée, protégée par un linge ou une écharpe, posée sur la tablette', '!Main posée dessus : du bout des doigts jusqu\'au-delà du poignet',
+      '!Bande de 7 cm : 2 circulaires avec frein au poignet (attelle incluse)', '!Circulaire à la base des ongles, puis « huit » en épis vers le poignet, sans le pouce', '!Finir : 2 circulaires + rabat vers l\'intérieur + sparadrap', '!Proposer une écharpe simple',
+      '« Je surveille toutes les 15 minutes : couleur, chaleur, sensibilité. »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'fpoig', cat: 'Fractures', t: 'Fracture fermée du poignet', src: 'Fiche J2 p. 4 · manuel p. 82-83', sc: 'Une passagère a chuté pendant une turbulence et se tient le poignet.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', ...FRA('Pouvez-vous bouger votre poignet ?', 'du poignet'), '« Plateau : paracétamol, 1 revue, 1 écharpe + 1 écharpe simple, 1 bande de 10 cm, du sparadrap, du coton. »', MAINS, ...PARA,
+      '!Revue protégée par une écharpe, posée sur la tablette', '!Poignet sans rotation au milieu de l\'attelle, soutenu en berceau par sa main valide', '!Bords relevés en gouttière (le PAX les tient)',
+      '!Coton à la main et au poignet · phalanges qui dépassent', '!Bande de 10 cm : 2 circulaires avec frein près du coude', '!Circulaire autour des doigts sans le pouce, puis « huit » en épis vers le coude',
+      '!Finir : 2 circulaires sur la peau côté coude + sparadrap', '!Écharpe simple obligatoire : main plus haute que le coude',
+      '« Je surveille toutes les 15 minutes : couleur et chaleur (complications vasculaires), sensibilité et motricité (complications nerveuses). »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'favb', cat: 'Fractures', t: 'Fracture fermée de l\'avant-bras', src: 'Manuel p. 84-85 · annexe p. 96', sc: 'Un passager a heurté le chariot : douleur et déformation de l\'avant-bras.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', ...FRA('Pouvez-vous bouger votre avant-bras ?', 'de l\'avant-bras'), '« Plateau : paracétamol, 1 ou 2 revues, 3 liens, du coton, 2 écharpes, du sparadrap. »', MAINS, ...PARA,
+      '!3 liens posés en travers de la tablette, revue par-dessus (côté lisse en haut)', '!Avant-bras au milieu de l\'attelle, soutenu en berceau par sa main valide', '!Bords relevés en gouttière (le PAX les tient) · coton à la main, au poignet, à l\'avant-bras',
+      '!Liens noués à l\'extérieur, pas sur le trait de fracture : 1) poignet 2) coude 3) sous le pouce', '!Écharpe simple obligatoire : main plus haute que le coude',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité et pouls radial. »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'fjambe', cat: 'Fractures', t: 'Fracture fermée de la jambe', src: 'Manuel p. 93-94', sc: 'Un passager est tombé dans l\'escalier de l\'avion, il ne peut plus se relever.',
+    s: ['« J\'ôte délicatement chaussures, chaussettes et collants des 2 jambes. »', ...FRA('Pouvez-vous bouger votre cheville ?', 'de la jambe'), '« Je recherche les complications : sensibilité, motricité des orteils, couleur et chaleur des 2 pieds. »',
+      '« Plateau : paracétamol, 6 magazines, 2 couvertures, sparadrap, coton, 3 liens. »', MAINS, ...PARA, '!Mesurer du talon au milieu de la cuisse', '!6 revues tête-bêche (2 × 3) roulées et serrées dans la couverture : étrier', '!Liens glissés dans les creux naturels (creux du genou, cheville) sans bouger la jambe', '!Étrier de part et d\'autre, plante du pied dans l\'espace, sans redresser le pied', '!Nœuds provisoires à l\'extérieur : 1) sous le genou 2) au-dessus du genou 3) cheville', '!Resserrer définitivement + coton aux points de contact',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité. »', '« Jambe pas côté allée, surélevée, et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'fchev', cat: 'Fractures', t: 'Fracture fermée de la cheville', src: 'Manuel p. 91-92', sc: 'Une passagère s\'est tordu la cheville en descendant de l\'avion.',
+    s: ['« J\'ôte délicatement chaussures, chaussettes et collants des 2 jambes. »', ...FRA('Pouvez-vous bouger votre cheville ?', 'de la cheville'), '« Je recherche les complications : sensibilité, motricité des orteils, couleur et chaleur des 2 pieds. »',
+      '« Plateau : paracétamol, 4 magazines, 1 couverture, sparadrap, coton, 2 liens. »', MAINS, ...PARA, '!4 revues tête-bêche (2 × 2) roulées et serrées dans la couverture : étrier', '!Liens glissés dans les creux naturels sans bouger la jambe', '!Étrier de part et d\'autre, plante du pied dans l\'espace, sans redresser le pied', '!Nœuds provisoires à l\'extérieur : 1) mollet 2) au-dessus de la fracture', '!Resserrer définitivement + coton aux points de contact',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité. »', '« Jambe pas côté allée, surélevée, et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'ta', cat: 'Gestes', t: 'Prise de tension + définition', src: 'Manuel p. 38', sc: 'L\'examinateur vous tend un tensiomètre manuel.',
+    s: ['« La tension maxima, ou systolique, c\'est la pression du sang sur les parois des artères quand le ventricule gauche l\'éjecte dans l\'aorte. La norme est entre 105 et 140 mmHg. »', '« Je mets le brassard au-dessus du pli du coude, sur le bras déshabillé, sans trop serrer. »',
+      '« L\'aiguille est à 0 et le brassard dégonflé. Je ferme la valve. »', '« Je prends le pouls radial avec 3 doigts et je gonfle jusqu\'à environ 220 : le pouls disparaît. »', '« Je dévisse doucement la valve. »', '« Le pouls revient à … : la tension maxima est de … » (chiffre ÷ 10)'] },
+  { id: 'emb', cat: 'Gestes', t: 'Emballage', src: 'Fiche J2 p. 2 · manuel p. 75-77', sc: 'Brûlure étendue sur le pied : réalisez un emballage.',
+    s: ['« L\'emballage protège hermétiquement une blessure — plaie, brûlure, fracture ouverte — dans l\'attente d\'une prise en charge médicale. »', MAINS, '« Je mets des gants. »', '« Je pose la base du triangle sur la partie à protéger. »', '« Je ne fais pas de nœud sur la blessure. »'] },
+  { id: 'echs', cat: 'Écharpes', t: 'Écharpe simple', src: 'Vidéo « Les écharpes » · manuel p. 86', sc: 'Immobilisez l\'avant-bras du passager avec une écharpe simple (bloque le coude, avant-bras en déclive).',
+    s: [MAINS, '!Pointe de l\'écharpe vers le coude (vers l\'arrière), base parallèle au corps', '!Un chef passe sous l\'avant-bras, main au milieu de la base', '!L\'autre chef remonte sur l\'épaule opposée',
+      '!Main un peu plus haute que le coude', '!Double nœud sur le côté du cou', '!Queue de cochon à la pointe, coincée au coude', '!Bout des doigts visible',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité. »'] },
+  { id: 'echbras', cat: 'Écharpes', t: 'Fracture du bras : écharpe simple + contre-écharpe', src: 'Vidéo « Les écharpes » · manuel p. 87-88', sc: 'Un passager est tombé sur le bras : fracture fermée du bras.',
+    s: ['« Je déshabille et j\'enlève les bijoux. »', ...FRA('Pouvez-vous bouger votre bras ?', 'du bras'), '« Plateau : 2 comprimés de paracétamol et un verre d\'eau, 2 écharpes, 1 épingle. »', MAINS, ...PARA,
+      '« Je ne vous demande pas de bouger le bras. »', '!Écharpe simple : main plus haute que le coude', '!Pas de queue de cochon : pointe fixée avec l\'épingle (sans piquer le PAX)',
+      '!2ᵉ écharpe, pointe vers le bas : base au ras de l\'épaule', '!Nœud des 2 chefs autour du thorax, un peu vers l\'arrière', '!Queue de cochon à la pointe : bras plaqué contre le thorax',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité et pouls radial. »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'echobl', cat: 'Écharpes', t: 'Luxation d\'épaule / clavicule : écharpe oblique', src: 'Vidéo « Les écharpes » · manuel p. 88-89', sc: 'Après un effort violent, l\'épaule d\'un passager est déformée et très douloureuse.',
+    s: ['« J\'observe une déformation de l\'épaule, une impotence totale (il ne peut pas rapprocher le bras du corps) et une très forte douleur. »', '« Je suspecte une luxation de l\'épaule. »', '« Faites alerter le responsable de cabine. »',
+      '« Plateau : 2 comprimés de paracétamol et un verre d\'eau, 1 écharpe, 1 bande de 10 cm. »', MAINS, ...PARA,
+      '!Bande de 10 cm roulée sous l\'aisselle, pour soulager le bras', '!Pointe de l\'écharpe coincée sous mon menton', '!Les 2 chefs passent sous le coude et la main',
+      '!Double nœud sur l\'épaule opposée (saine)', '!Queue de cochon à la pointe, au-dessus du coude, rentrée vers l\'arrière', '!Main enfermée, bout des doigts visible',
+      '« Je surveille : couleur, chaleur, sensibilité, motricité et pouls radial. »', '« Je vous déplace côté hublot et je vous conseille une radio à l\'arrivée. »'] },
+  { id: 'echimp', cat: 'Écharpes', t: 'Écharpes improvisées', src: 'Vidéo « Les écharpes » · manuel p. 90', sc: 'Pas de matériel : improvisez une écharpe avec les vêtements du passager (manuel p. 90).',
+    s: ['!Sautoir : foulard, ceinture ou lien noué en collier autour du cou, avant-bras posé dedans',
+      '!Napoléon : main glissée dans le vêtement, entre 2 boutons (contre-écharpe possible par-dessus)', '!Revers : pan de chemise ou de tee-shirt replié sur l\'avant-bras, fixé par un bouton ou des épingles de sûreté'] },
+  { id: 'oeil', cat: 'Gestes', t: 'Corps étranger dans l\'œil', src: 'Manuel p. 64', sc: 'Un passager a une poussière dans l\'œil. (Variante : un éclat fiché dans l\'œil.)',
+    s: [MAINS, '!Je mets des gants', '« Mobile : je penche la tête du côté atteint, vous tirez doucement la paupière, et je rince avec des pipettes de sérum physiologique jusqu\'à ce que la gêne disparaisse. »',
+      '« Fiché : je ne le retire pas. Je vous mets un masque de repos sur les 2 yeux, ou sinon un pansement binoculaire non compressif. »', '« Je vous conseille un ophtalmologiste à l\'arrivée. »'] },
+  { id: 'tps', cat: 'Gestes', t: 'Trousse de premiers secours', src: 'Manuel p. 65 · fiche médicaments', sc: 'L\'examinateur ouvre la TPS : citez au moins 10 éléments et les 4 médicaments.',
+    s: ['« Bandes Nylex de 5 et 7 cm, y compris triangulaires · gants jetables · masques chirurgicaux · compresses stériles · pansements adhésifs · sparadrap. »', '« Épingles de sûreté · ciseaux · coton hydrophile · lingettes ou désinfectant cutané · tulle gras · kit de réanimation jetable · sérum physiologique. »',
+      '« Médicaments : paracétamol, Maalox, Imodium et Nautamine. »', '« Je vérifie toujours la date de péremption et que les contenants ne sont pas endommagés. »', '« Avant de donner un médicament : avez-vous déjà pris des médicaments ? Êtes-vous allergique ? Et je lis la notice. »'] },
+];
+
+const POULS = [
+  { id: 'pr', cat: 'Pouls', t: 'Prise de pouls RADIAL', src: 'Manuel p. 37', sc: 'Prenez le pouls radial de l\'examinateur.',
+    s: ['« Le passager est assis, au repos. J\'ai une montre avec trotteuse. »', '« Je place 3 doigts — index, majeur, annulaire — dans la gouttière radiale, dans le prolongement du pouce. Jamais le pouce. »', '« Je compte sur 1 minute complète sans regarder ma montre. »', '« Le pouls est à … battements par minute, réguliers et bien frappés. » (fréquence · rythme · amplitude)'] },
+  { id: 'pc', cat: 'Pouls', t: 'Prise de pouls CAROTIDIEN', src: 'Manuel p. 37', sc: 'Prenez le pouls carotidien de l\'examinateur.',
+    s: ['« Je me place du côté de la carotide que je vais palper. »', '« Je place 3 doigts sur la trachée et je les glisse vers l\'arrière jusqu\'à la carotide. Pas le pouce. »', '« Je compte sur 1 minute complète sans regarder ma montre. »', '« Le pouls est à … battements par minute, réguliers et bien frappés. » (fréquence · rythme · amplitude)'] },
+];
+
+const QUESTIONS = [
+  ['Que sont les GASPS ?', 'Des mouvements respiratoires <b>pré-mortem</b>, présents dans <b>40 %</b> des arrêts cardio-respiratoires : <b>bruyants, agoniques, lents, anarchiques, inefficaces</b>. On les considère comme une <b>absence de respiration</b> → RCP.', 'Fiche J1 p. 3'],
+  ['Quels sont les 3 cas d\'évolution de la RCP ?', '① Inconscient + ne respire pas → je continue la RCP. ② Inconscient + respire → heure TU, <b>PLS</b>, O₂, couverture, DSA branché, surveillance. ③ Conscient + respire → heure TU, <b>décubitus dorsal là où il est, coussin sous la tête</b>, O₂, couverture, DSA branché, surveillance.', 'Fiche J1 p. 1 · manuel p. 59'],
+  ['Quand peut-on arrêter la RCP ?', 'Reprise des fonctions vitales · analyse / choc du DSA · relais par un PNC · relais par les secours à l\'arrivée · ordre d\'un <b>médecin PAX avec sa carte professionnelle</b> · ordre du <b>SAMU aéro par radio</b>.', 'Fiche J1 p. 1'],
+  ['Combien de types de brûlures avez-vous vus ? Lesquels ?', 'La brûlure <b>thermique</b> (ex. 2ᵉ degré : rougeurs, phlyctènes, douleur) et <b>3 autres types</b> : <b>inhalation</b> (éloigner les PAX de la zone), <b>chimique / ingestion</b> (ne pas faire vomir), <b>électrique</b> (ne pas déshabiller) → <b>appel SAMU aéro</b>.', 'Fiche J2 p. 3'],
+  ['Pourquoi fait-on un emballage ? Sur quoi ?', 'Il <b>protège hermétiquement</b> une blessure — <b>plaie, brûlure, fracture ouverte</b> — dans l\'attente d\'une <b>prise en charge médicale</b>. 7 emballages : front, nuque, coude, genou, main, pied, doigt.', 'Fiche J2 p. 2'],
+  ['Quelles sont les règles d\'un bandage ?', 'Ôter les bijoux · bande Velpeau 5, 7 ou 10 cm · globe ouvert · <b>débuter par 2 circulaires avec frein</b> · <b>terminer par 2 circulaires + arrêt</b> (épingle ou sparadrap) · <b>ne jamais bloquer la circulation</b>.', 'Manuel p. 65'],
+  ['Quelles sont les 4 façons de protéger une plaie simple ?', '<b>Bandage occlusif · bandage simple · emballage · pansement</b>. (Le bandage est le plus fréquent à l\'examen.)', 'Fiche J2 p. 1 · manuel p. 66'],
+  ['Qu\'est-ce que la règle des 3A ? Et des 2A ?', '3A (hémorragie) : <b>Appuyer, Allonger, Alerter le CDB</b>. 2A (garrot) : <b>Allonger, Alerter le CDB</b> (on n\'appuie plus).', 'Fiche J2 p. 1-2'],
+  ['Quand pose-t-on un garrot ?', 'Exceptionnellement, <b>uniquement</b> en cas de <b>crash</b>, <b>section d\'un membre</b> ou <b>fracture ouverte qui saigne +++</b>.', 'Fiche J2 p. 2'],
+  ['Quels sont les signes d\'un choc hypovolémique ?', '<b>Sensation de froid</b> et <b>sueurs abondantes</b> (le manuel ajoute la pâleur intense).', 'Fiche J2 p. 2 · manuel p. 71'],
+  ['Définissez la tension artérielle maxima. Quelle est la norme ?', 'Pression du sang sur les parois des artères quand le <b>ventricule gauche</b> l\'éjecte dans l\'<b>aorte</b> (systole). Norme : <b>105 à 140 mmHg</b>.', 'Manuel p. 38'],
+  ['Pouls radial ou carotidien : sur qui ?', '<b>Radial</b> : adulte ou enfant <b>conscient</b>. <b>Carotidien</b> : en principe <b>inconscient</b>. <b>Huméral</b> : nourrisson. Toujours <b>3 doigts</b> (2 pour le nourrisson), jamais le pouce, sur 1 minute. On annonce : « Le pouls est à … <b>battements par minute, réguliers et bien frappés</b> ».', 'Manuel p. 37'],
+  ['Que veut dire MATHS ? Quand l\'utilise-t-on ?', '<b>Maladies, Âge, Traitements, Hospitalisations, Sucre</b> — pour le <b>malaise</b>.', 'Fiche J1 p. 4'],
+  ['Quand faites-vous un appel médecin pour un malaise ?', 'Perte de connaissance · <b>FR &lt; 10 ou &gt; 24</b> · <b>TA &lt; 9 ou &gt; 16</b> (90 / 160 mmHg).', 'Fiche J1 p. 4'],
+  ['Quels sont les signes d\'un AVC ?', 'Faiblesse ou paralysie d\'un membre · déformation de la face · perte de la vision · mal de tête soudain · perte d\'équilibre, vertiges · difficultés à parler ou à comprendre.', 'Manuel p. 43'],
+  ['Quelles sont les 6 observations d\'une fracture fermée ?', '<b>Déformation · œdème · ecchymose · absence de plaie · douleur exquise à la palpation douce · impotence fonctionnelle totale</b>.', 'Fiche J2 p. 4'],
+  ['Avec quoi immobilise-t-on une fracture à bord ? À l\'examen ?', 'But : bloquer les articulations <b>au-dessus et au-dessous</b> de la fracture. À bord : attelles prêtes à l\'emploi, sinon <b>bouteilles d\'eau</b> vidées et compressées, <b>revues</b>, <b>couvertures</b>. À l\'examen : <b>revues et couvertures</b>. Jamais de lien sur le trait de fracture.', 'Manuel p. 78'],
+  ['Quelle immobilisation pour chaque fracture ?', 'Doigt : <b>syndactylie</b> ou <b>attelle rigide</b> (stylo) · Main : <b>revue pliée</b> · Poignet : <b>gouttière</b> + écharpe simple · Avant-bras : <b>gouttière + 3 liens</b> + écharpe simple · Bras : <b>écharpe simple + contre-écharpe</b> · Épaule / clavicule : <b>écharpe oblique</b> · Cheville / jambe : <b>attelle en étrier</b> (revues + couverture + liens).', 'Manuel p. 79-96'],
+  ['Complications vasculaires et nerveuses : que surveille-t-on ?', 'Vasculaires : <b>couleur, chaleur</b>. Nerveuses : <b>sensibilité, motricité</b>. Toutes les 15 minutes après l\'immobilisation.', 'Fiche J2 p. 4'],
+  ['Citez 10 éléments de la TPS.', 'Bandes Nylex · gants · masques chirurgicaux · compresses stériles · pansements adhésifs · sparadrap · épingles · ciseaux · coton · désinfectant · tulle gras · kit de réanimation · sérum physiologique · 4 médicaments.', 'Manuel p. 65'],
+  ['Quels sont les 4 médicaments de la TPS et leur posologie ?', '<b>Paracétamol</b> 2 × 500 mg toutes les 4-6 h, max 3 g/j · <b>Maalox</b> 1-2 cp, max 6 fois/j · <b>Imodium</b> 2 gélules puis 1 par selle, max 8/j · <b>Nautamine</b> 1-2 cp toutes les 6 h, max 6/j.', 'Fiche médicaments'],
+  ['Quels rythmes cardiaques le DSA choque-t-il ?', 'Rythme <b>normal / sinusal</b> → <b>pas de choc</b> · <b>Fibrillation ventriculaire</b> → <b class="r">choc</b> · <b>Absence de rythme / asystolie</b> → <b>pas de choc</b>.', 'Fiche J1 p. 2'],
+  ['Contre-indications et précautions des 4 médicaments ?', '<b>Paracétamol</b> : insuffisance hépatique grave · <b>Maalox</b> : insuffisance rénale grave, à prendre à distance des autres médicaments · <b>Imodium</b> : boire de l\'eau, éviter légumes et laitages, manger des féculents · <b>Nautamine</b> : 30 min avant le départ, somnolence environ 3 h.', 'Fiche médicaments'],
+  ['Obstruction partielle ou totale : comment les différencier ?', 'Partielle : il <b>peut</b> parler, tousser, respirer → faire tousser. Totale : il <b>ne peut pas</b>, mains au cou, cyanose → 1 à 5 claques dorsales + 1 à 5 compressions abdominales.', 'Fiche J1 p. 3'],
+  ['Quelles sont les causes d\'une crise d\'hyperventilation ?', '<b>Stress</b> · <b>abus de substances</b> (tabac, café, drogues, alcool) · <b>asthme</b>.', 'Fiche J1 p. 3'],
+  ['Pourquoi la PLS ? Quand la fait-on à gauche ?', 'Elle garde les voies aériennes libres (langue, écoulement des liquides) chez un PAX <b>inconscient qui respire</b>. À <b>gauche</b> pour une <b>femme enceinte</b> ou un PAX de <b>forte corpulence</b>.', 'Manuel p. 43-46'],
+  ['Pourquoi la main plus haute que le coude dans une écharpe ?', 'Pour favoriser la <b>circulation de retour</b> (position déclive). On laisse le bout des doigts visible pour la surveillance.', 'Manuel p. 86'],
+  ['Corps étranger dans le nez : que faites-vous ?', '<b>Ne pas tenter de le retirer</b> · comprimer la narine opposée et faire moucher · sinon tête penchée en avant · <b>ORL à l\'arrivée</b>.', 'Manuel p. 64'],
+  ['Quel débit d\'oxygène pour un adulte ? Pour un nourrisson en PLS ?', 'Adulte : <b>4 l/min</b>. Nourrisson : <b>2 l/min</b>, tuyau devant le nez en évitant les yeux.', 'Manuel p. 46 · 64'],
+  ['Brûlure : combien de temps refroidit-on ?', '<b>10 minutes</b> (au moins), puis sécher sans percer les phlyctènes, hydrater au tulle gras, protéger.', 'Fiche J2 p. 3'],
+  ['Pourquoi note-t-on l\'heure TU ?', 'Pour la transmission aux secours : début de la RCP, pose d\'un garrot (notée sur le PAX), reprise de la respiration / conscience.', 'Fiches J1 · J2'],
+];
+
+const VIDEOS = {
+  rcpa: [['RCP adulte avec matériels', 'WWEK_3CVXD0'], ['Utilisation du BAVU', '5yR9Q66zBRY']], rcps: [['RCP adulte sans DSA', 'Rr_TKAyKpko']],
+  rcpe: [['RCP enfant sans DSA', 'pueUKj4mHJw']], rcpn: [['RCP nourrisson', 'J3Cz-CpBbYo'], ['Évolutions RCP nourrisson', 'cbgFI6qUocs']],
+  pls: [['Coma PLS au siège', 'Jcd5cIKg_eI'], ['Coma PLS au sol', 'W3M_ArDu3Tc']], malaise: [['Extraction + malaise', 'wSxRVUxLBns'], ['Malaise au sol', 'rNqMPrVhgjk']],
+  hyper: [['Hyperventilation', '1l6mW9ToiP0']], obsp: [['Obstruction adulte', 'JsXYZFYQiTU']], obst: [['Obstruction adulte', 'JsXYZFYQiTU']], obsn: [['Obstruction nourrisson', '_AKPviR7htM']],
+  plaie: [['Plaie superficielle', 'w6I_ql2WgLg']], hemo: [['Hémorragie', 'pvbfX1AHmfk']], garrot: [['Garrots', 'H1wU1VUp7Yc']], brul: [['Brûlure du 2ᵉ degré', 'gDIDbvtvMnA']],
+  fdoigt: [['Fracture du doigt', '2WtOzD2f-zI']], fmain: [['Fracture de la main', 'wXjc7mWUPgw']], fpoig: [['Fracture du poignet', 'Uoh9kAYx_3A']], favb: [['Fracture de l\'avant-bras', 'D0qR_zgsUFs']],
+  fjambe: [['Fracture de la jambe', 'FT8S9P7rNr4']], fchev: [['Fracture de la cheville', 'xF-zjihiEa0']], ta: [['Tension artérielle', 'eoRhGDYlh6E']],
+  emb: [['Emballages de la tête', 'th3RjDPqhwU'], ['Genou / coude', 'XHqH5X5d1wE'], ['Main / pied', '8I1E6yuAO_E'], ['Doigt', 'g-4mC4VZM_0']],
+  echs: [['Les écharpes', '_AmL2Cy5iAU']], echbras: [['Fracture du bras', 'kBPiXaWv_RI'], ['Les écharpes', '_AmL2Cy5iAU']], echobl: [['Luxation de l\'épaule', '3L9718i3PPo'], ['Les écharpes', '_AmL2Cy5iAU']], echimp: [['Les écharpes', '_AmL2Cy5iAU']],
+  pr: [['Pouls radial', '1OXD8lelBvw']], pc: [['Pouls carotidien', 'NSvEbhfFsjA']],
+};
+
+const ALL=[RCP_AVEC,RCP_SANS,...EPREUVES,...POULS];
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let R=null,T0=0,TI=null;
+const HK='ccap-secourisme-hist-v1';let H={ep:{},q:{},sessions:0};try{const r=localStorage.getItem(HK);if(r)H=Object.assign(H,JSON.parse(r))}catch(e){}
+function hsave(){try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}}
+function record(it){if(!it||it.rec)return;if(it.kind==='ep'){const ks=Object.keys(it.st);if(!ks.length)return;const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,p=Math.round(100*d/n);const h=H.ep[it.e.id]||{n:0,best:0,last:0,miss:{}};h.n++;h.last=p;h.best=Math.max(h.best,p);h.t=Date.now();
+  it.lines.forEach((l,k)=>{if(it.st[k]===2)h.miss[l]=(h.miss[l]||0)+1;else if(it.st[k]===1&&h.miss[l])h.miss[l]=Math.max(0,h.miss[l]-1)});H.ep[it.e.id]=h}
+ else{if(it.st==null)return;const k=it.q[0],h=H.q[k]||{ok:0,ko:0,last:0};if(it.st===1){h.ok++;h.last=1}else{h.ko++;h.last=2}H.q[k]=h}it.rec=1;hsave()}
+function weakEps(){return ALL.map(e=>({e,h:H.ep[e.id]})).filter(x=>x.h&&(x.h.last<100||Object.values(x.h.miss).some(v=>v>0))).sort((a,b)=>a.h.last-b.h.last)}
+function weakQs(){return QUESTIONS.filter(q=>H.q[q[0]]&&H.q[q[0]].last===2)}
+function weak(){const E=weakEps().slice(0,6).map(x=>mkEp(x.e,x.e.cat==='RCP'&&!['rcpe','rcpn'].includes(x.e.id))),Q=weakQs().slice(0,6).map(mkQ);if(!E.length&&!Q.length)return;R={title:'Points faibles',items:[...E,...Q],i:0};startChrono();show()}
+function openSlot(){let o=document.getElementById('slotov');if(!o){o=document.createElement('div');o.id='slotov';o.innerHTML='<iframe src="slot.html" title="Slot des procédures"></iframe><button id="slotx">✕ Fermer le slot</button>';document.body.appendChild(o);document.getElementById('slotx').onclick=()=>o.remove()}}
+
+function startChrono(){T0=Date.now();clearInterval(TI);$('#chrono').style.display='';TI=setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000);$('#chrono').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
+function stopChrono(){clearInterval(TI)}
+function mkEp(e,evo){const it={kind:'ep',e,lines:[...e.s],evoAt:-1,shown:0,st:{}};it.sc=e.scs?pick(e.scs):e.sc;if(e.evo||evo){const v=pick(EVO);it.evo=v;it.evoAt=it.lines.length;it.lines.push(...v.s)}return it}
+function mkQ(q){return{kind:'q',q,show:false,st:null}}
+function diverse(n,excl){const pool=shuffle(EPREUVES.filter(e=>!excl.includes(e.id)));const out=[],cats=new Set();
+ for(const e of pool){if(out.length>=n)break;if(!cats.has(e.cat)){out.push(e);cats.add(e.cat)}}
+ for(const e of pool){if(out.length>=n)break;if(!out.includes(e))out.push(e)}return out}
+const GASPS_Q=QUESTIONS.find(q=>q[0].includes('GASPS'));
+function oral(){const rcp=Math.random()<.8?RCP_AVEC:RCP_SANS;const n=Math.random()<.5?2:3;
+ const qs=[GASPS_Q,...shuffle(QUESTIONS.filter(q=>q!==GASPS_Q)).slice(0,4)];
+ R={title:'Oral blanc complet',items:[mkEp(rcp,true),mkEp(pick(POULS)),...diverse(n,['rcpe','rcpn']).map(e=>mkEp(e)),...shuffle(qs).map(mkQ)],i:0};startChrono();show()}
+let BAG=[];
+function infNext(){if(!BAG.length)BAG=shuffle(ALL.map(e=>({e})));const x=BAG.pop();return x.e?mkEp(x.e,x.e.cat==='RCP'&&!['rcpe','rcpn'].includes(x.e.id)):mkQ(x.q)}
+function infinite(){BAG=[];R={title:'Oral à l\'infini',inf:true,items:[infNext()],i:0};startChrono();show()}
+function single(e){R={title:'Épreuve',items:[mkEp(e)],i:0};startChrono();show()}
+function quiz(){R={title:'Questions de cours',items:shuffle(QUESTIONS).slice(0,10).map(mkQ),i:0};stopChrono();$('#chrono').style.display='none';show()}
+function confirmReset(){const b=document.getElementById('rst');if(b.dataset.c){return true}b.dataset.c=1;b.textContent='Appuie encore pour tout effacer';setTimeout(()=>{if(b){delete b.dataset.c;b.textContent='Remettre à zéro'}},3000);return false}
+function homeV(){stopChrono();$('#chrono').style.display='none';R=null;scrollTo(0,0);
+ const ex=new Date(2026,11,10),now=new Date(),dj=Math.ceil((new Date(ex.getFullYear(),ex.getMonth(),ex.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const jtxt=dj>1?`J-${dj}`:dj===1?'Demain':dj===0?'Aujourd\'hui':'Passé';
+ const done=ALL.filter(e=>H.ep[e.id]),avg=done.length?Math.round(done.reduce((s,e)=>s+H.ep[e.id].last,0)/done.length):0,we=weakEps(),wq=weakQs();
+ const cats={};ALL.forEach(e=>{(cats[e.cat]=cats[e.cat]||[]).push(e)});
+ const badge=e=>{const h=H.ep[e.id];if(!h)return '<small>à faire</small>';const c=h.last>=90?'var(--gr)':h.last>=60?'var(--yl)':'var(--rd)';return `<small style="color:${c};font-weight:800">${h.last} %</small>`};
+ $('#m').innerHTML=`<div class="exam"><div><div class="k">Examen pratique · jeudi 10 décembre</div><div class="jj">${jtxt}</div></div>
+  <div class="kpis"><div><b>${done.length}/${ALL.length}</b><span>épreuves faites</span></div><div><b>${done.length?avg+' %':'—'}</b><span>moyenne</span></div><div><b>${H.sessions}</b><span>oraux blancs</span></div></div></div>
+ <div class="sure"><b>Tombe à coup sûr :</b> <span>RCP adulte · DSA 4 fois sur 5</span><span>Évolution</span><span>Prise de pouls</span><span>GASPS</span><span>+ 2 à 3 exercices</span></div>
+ <button class="big hero2" style="--c:#ff8a3d" data-a="oral"><span class="e">🎓</span><b>Oral blanc complet</b><span>Comme le jour J : RCP + évolution · pouls · 2 à 3 exercices de thèmes différents · 5 questions dont GASPS · chrono</span></button>
+ <div class="grid2">
+ <button class="big" style="--c:#c084fc" data-a="inf"><span class="e">♾️</span><b>Oral à l'infini</b><span>Épreuves sans fin</span></button>
+ <button class="big" style="--c:#fbbf24" data-a="rand"><span class="e">🎲</span><b>Au hasard</b><span>1 épreuve parmi ${ALL.length}</span></button>
+ <button class="big" style="--c:#34d399" data-a="quiz"><span class="e">❓</span><b>Questions de cours</b><span>10 parmi ${QUESTIONS.length}</span></button>
+ <button class="big" style="--c:#22d3ee" data-a="slot"><span class="e">🎰</span><b>Slot des procédures</b><span>Procédure + variable</span></button>
+ </div>
+ ${we.length||wq.length?`<button class="big" style="--c:#ff6b7a" data-a="weak"><span class="e">🎯</span><b>Mes points faibles</b><span>${we.length} épreuve(s) à reprendre · ${wq.length} question(s) ratée(s)${we[0]?` · pire : ${we[0].e.t} (${we[0].h.last} %)`:''}</span></button>`:''}
+ <div class="sec">Choisir une épreuve</div><div class="list">${Object.entries(cats).map(([c,l])=>`<div class="sec" style="margin-top:10px">${c}</div>`+l.map(e=>`<button data-e="${e.id}">${e.t}${badge(e)}</button>`).join('')).join('')}</div>
+ ${done.length||Object.keys(H.q).length?`<div style="text-align:center;margin:18px 0 4px"><button id="rst" class="rst" data-a="reset">Remettre à zéro</button></div>`:''}`;
+ $('#f').innerHTML=`<button class="p" data-a="oral">🎓 Lancer un oral blanc</button>`}
+function ytUrl(id){return location.protocol.startsWith('http')?`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`:`https://vaultex13.github.io/revision-cca-pratique/lecteur.html?v=${id}&autoplay=1`}
+function vidBlock(e,it){const V=VIDEOS[e.id];if(!V)return '';
+ return `<div class="vids">${V.map((v,k)=>`<button class="vb ${it.vid===k?'on':''}" data-v="${k}">▶ ${v[0]}</button>`).join('')}</div>${it.vid!=null?`<div class="yt"><iframe src="${ytUrl(V[it.vid][1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:''}`}
+function dots(){if(R.inf){let ok=0,tot=0;R.items.slice(0,R.i).forEach(it=>{if(it.kind==='q'){tot++;if(it.st===1)ok++}else{tot+=it.lines.length;ok+=Object.values(it.st).filter(v=>v===1).length}});return `<div class="tip"><span>♾️ ${R.i} faite(s)</span>${tot?`<span>✓ ${Math.round(100*ok/tot)} %</span>`:''}<span data-a="stop" style="cursor:pointer;color:var(--rd);font-weight:800">■ Arrêter et voir le bilan</span></div>`}return `<div class="dots">${R.items.map((it,k)=>`<i class="${k<R.i?'d':k===R.i?'c':''}"></i>`).join('')}</div>`}
+function show(){scrollTo(0,0);const it=R.items[R.i];if(!it)return end();
+ const lbl=R.inf?`∞ · n° ${R.i+1}`:R.items.length>1?`${R.i+1} / ${R.items.length}`:'Épreuve';
+ if(it.kind==='ep'){const e=it.e;
+  let h=dots()+`<div class="hero"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div>${vidBlock(e,it)}<div class="sc"><b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}</div></div>
+  <div class="tip"><span>🎬 Fais l'épreuve en disant tout à voix haute</span><span>🗣️ à dire</span><span>🖐️ geste</span><span>👆 1× ✓ · 2× ✗ oublié</span></div>`;
+  it.lines.forEach((l,k)=>{if(k>=it.shown)return;if(k===it.evoAt)h+=`<div class="evo">↳ L'examinateur annonce : ${it.evo.t}</div>`;const v=it.st[k];
+   const act=l[0]==='!',txt=act?l.slice(1):l,sp=!act&&txt.includes('«');h+=`<div class="ln ${v===1?'ok':v===2?'ko':''} ${act?'act':''}" data-l="${k}"><span class="n">${k+1}</span><span class="bx">${v===1?'✓':v===2?'✗':''}</span><span class="ic">${act?'🖐️':sp?'🗣️':''}</span><span>${txt}</span></div>`});
+  if(it.shown<it.lines.length)h+=`<div class="hid">${it.lines.length-it.shown} phrase(s) cachée(s)</div>`;
+  $('#m').innerHTML=h;
+  $('#f').innerHTML=it.shown<it.lines.length?`<button data-a="all">Tout afficher</button><button class="p" data-a="next1">Phrase suivante ↓</button>`:`<button data-a="allok">✓ Tout dit</button><button class="p" data-a="go">${R.i<R.items.length-1?'Suivant →':'Voir le bilan'}</button>`;
+ }else{const q=it.q;
+  let h=dots()+`<div class="hero" style="background:linear-gradient(135deg,#34d39933,var(--card) 70%);border-color:#34d39955"><div class="k" style="color:var(--gr)">${lbl} · Question de cours</div><div class="q">${q[0]}</div></div>`;
+  h+=it.show?`<div class="ans">${q[1]}<span class="s">📖 ${q[2]}</span></div>`:`<div class="tip"><span>🗣️ Réponds à voix haute, puis vérifie</span></div>`;
+  $('#m').innerHTML=h;
+  $('#f').innerHTML=it.show?`<button class="r" data-a="qko">✗ À revoir</button><button class="g" data-a="qok">✓ Je savais</button>`:`<button class="p" data-a="qshow">Voir la réponse</button>`;
+ }}
+function end(){stopChrono();R.items.forEach(record);if(!R.counted){H.sessions++;R.counted=1;hsave()}const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,h='';
+ R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);ok+=d;tot+=n;
+   h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${d} / ${n}</span></h3>${miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`}
+  else{tot++;if(it.st===1)ok++;h+=`<div class="res"><h3>❓ ${it.q[0]}<span style="color:${it.st===1?'var(--gr)':'var(--rd)'}">${it.st===1?'✓':'✗'}</span></h3>${it.st===1?'':`<ul style="color:#ddd"><li>${it.q[1]}</li></ul>`}</div>`}});
+ $('#m').innerHTML=`<div class="hero" style="text-align:center"><div class="k">${R.title} terminé${T0&&R.title!=='Questions de cours'?' · '+Math.floor(s/60)+' min '+String(s%60).padStart(2,'0'):''}</div><div class="score">${tot?Math.round(100*ok/tot):0} %</div><div class="src">${ok} / ${tot} éléments dits ou sus · en rouge : ce qui a été oublié</div></div>`+h;
+ $('#f').innerHTML=`<button data-a="home">⌂ Accueil</button><button class="p" data-a="${R.title==='Questions de cours'?'quiz':R.inf?'inf':'oral'}">Recommencer</button>`}
+document.addEventListener('click',ev=>{
+ const vb=ev.target.closest('[data-v]');if(vb&&R){const it=R.items[R.i];const k=+vb.dataset.v;it.vid=it.vid===k?null:k;const y=scrollY;show();scrollTo(0,y);return}
+ const a=ev.target.closest('[data-a]')?.dataset.a, e=ev.target.closest('[data-e]'), l=ev.target.closest('[data-l]');
+ if(e){single(ALL.find(x=>x.id===e.dataset.e));return}
+ if(l&&R){const it=R.items[R.i];const k=+l.dataset.l;it.st[k]=((it.st[k]||0)+1)%3;if(!it.st[k])delete it.st[k];show();window.scrollTo(0,document.body.scrollHeight);return}
+ if(!a)return;const it=R&&R.items[R.i];
+ if(a==='weak')weak();else if(a==='slot')openSlot();else if(a==='reset'){if(confirmReset()){H={ep:{},q:{},sessions:0};hsave();homeV()}}else if(a==='oral')oral();else if(a==='inf')infinite();else if(a==='quiz')quiz();else if(a==='home')homeV();
+ else if(a==='rand')single(pick(ALL));
+ else if(a==='next1'){it.shown++;show();window.scrollTo(0,document.body.scrollHeight)}
+ else if(a==='all'){it.shown=it.lines.length;show()}
+ else if(a==='allok'){it.lines.forEach((_,k)=>{if(!it.st[k])it.st[k]=1});show();window.scrollTo(0,document.body.scrollHeight)}
+ else if(a==='go'){record(R.items[R.i]);R.i++;if(R.inf&&!R.items[R.i])R.items.push(infNext());show()}
+ else if(a==='qshow'){it.show=true;show()}
+ else if(a==='qok'||a==='qko'){it.st=a==='qok'?1:2;record(it);R.i++;if(R.inf&&!R.items[R.i])R.items.push(infNext());show()}
+ else if(a==='stop'){R.items=R.items.slice(0,R.i+(R.items[R.i]&&(R.items[R.i].kind==='q'?R.items[R.i].st:Object.keys(R.items[R.i].st).length)?1:0));R.i=R.items.length;show()}
+});
+$('#home').onclick=homeV;homeV();
+</script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body></html>
