@@ -13,7 +13,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--f);backgrou
  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 24px));overflow-x:hidden}
 .wrap{max-width:620px;margin:0 auto}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.tright{display:flex;gap:6px;align-items:center}
+.tright{display:flex;gap:6px;align-items:center}.ibtn.back{display:inline-flex;align-items:center;gap:6px;color:#ffd7d7;border-color:rgba(255,120,120,.45)}.ibtn.back span{display:none}@media(min-width:420px){.ibtn.back span{display:inline}}
 .ibtn{position:relative;height:40px;min-width:40px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,200,61,.35);color:#fff;font:800 13px var(--f);padding:0 10px;cursor:pointer;white-space:nowrap}
 .ibtn .badge{position:absolute;top:-7px;right:-7px;background:var(--ko);color:#fff;border-radius:99px;font-size:11px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
 .logo{white-space:nowrap;font-family:var(--disp);font-size:24px;letter-spacing:1px;background:linear-gradient(180deg,#fff6c8,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,200,61,.55))}
@@ -143,7 +143,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--f);backgrou
 <div class="wrap" id="wrap">
  <div class="top">
   <div class="logo">CCA SLOT<small>PROCÉDURES SECOURISME</small></div>
-  <div class="tright"><button class="ibtn" id="errBtn" aria-label="Mes erreurs">📕 Erreurs<span class="badge" id="errN" hidden>0</span></button><button class="ibtn" id="cfgBtn" aria-label="Réglages" title="Réglages" style="font-size:19px">⚙️</button><button class="ibtn" id="sndTop" aria-label="Son">🔊</button></div>
+  <div class="tright"><button class="ibtn" id="errBtn" aria-label="Mes erreurs">📕 Erreurs<span class="badge" id="errN" hidden>0</span></button><button class="ibtn back" id="backBtn" aria-label="Retour" title="Retour"><svg viewBox="0 0 26 24" width="22" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h11v18H12"/><path d="M12 3l-4.5 2.6v15.2L12 21z" fill="currentColor" fill-opacity=".18"/><circle cx="9.6" cy="12.4" r=".9" fill="currentColor" stroke="none"/><path d="M6 12H1.5m2.6-2.8L1.3 12l2.8 2.8"/></svg><span>Retour</span></button><button class="ibtn" id="cfgBtn" aria-label="Réglages" title="Réglages" style="font-size:19px">⚙️</button><button class="ibtn" id="sndTop" aria-label="Son">🔊</button></div>
   <div class="hud"><div class="chip"><b id="pts">0</b><span>Points</span></div><div class="chip"><b id="combo">×0</b><span>Série</span></div><div class="chip"><b id="best">0</b><span>Record</span></div></div>
  </div>
  <div class="cab" id="cab">
@@ -408,7 +408,7 @@ function pickCombo(){
 var CFG={off:{}};try{var cf=JSON.parse(localStorage.getItem("ccaProcCfg")||"null");if(cf&&cf.off)CFG=cf}catch(e){}
 function saveCfg(){try{localStorage.setItem("ccaProcCfg",JSON.stringify(CFG))}catch(e){}}
 /* plein écran : le navigateur l'exige après un toucher, donc on le lance au premier toucher */
-function goFS(){var d=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement)return;
+function goFS(){if(window.parent!==window)return;var d=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement)return;
  var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var r=f.call(d,{navigationUI:"hide"});if(r&&r.catch)r.catch(function(){})}
  if(screen.orientation&&screen.orientation.lock&&Math.min(screen.width,screen.height)<600)screen.orientation.lock("portrait").catch(function(){})}catch(e){}}
 document.addEventListener("pointerup",function(){if(CFG.fs!==false)goFS()},true);
@@ -641,4 +641,4 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("sheet").
 makeBulbs();updHud();sndTop();errBadge();restore();
 })();
 </script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
-</body></html>
+<script>document.getElementById("backBtn").onclick=function(){if(window.parent!==window)window.parent.postMessage({ccap:"slotBack"},"*");else location.href="./"}</script></body></html>
