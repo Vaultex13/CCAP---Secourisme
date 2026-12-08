@@ -65,6 +65,21 @@ main{padding:14px;max-width:720px;margin:0 auto}
 #m>*{animation:rise .35s both}#m>*:nth-child(2){animation-delay:.04s}#m>*:nth-child(3){animation-delay:.08s}#m>*:nth-child(4){animation-delay:.12s}#m>*:nth-child(5){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .foot:empty{display:none}
+.ln.ds{background:#fbbf2420;border-color:#fbbf2477}.ln.ds .bx{background:var(--yl);border-color:var(--yl);color:#3a2a00}
+.exbar{display:inline-block;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin-bottom:10px}.exbar b{color:#fff}
+.pnc2{background:#22d3ee14;border:1px solid #22d3ee55;border-radius:16px;padding:12px 14px;margin-bottom:12px}.pnc2 b{color:#a5f3fc}.pnc2 ul{margin:6px 0 0 18px;font-size:14px;color:#d8f6fb}.pnc2 li{margin:3px 0}
+.critb{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.critb>b{color:#fff}.critb>span{font-size:12px;color:var(--mut)}
+.cr{display:block;width:100%;text-align:left;margin-top:7px;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,background .15s}.cr:hover{transform:translateX(3px)}
+.cr.on{background:#34d39922;border-color:#34d39977;color:#bff3dc}.cr.el{color:#ffb3bb}.cr.el.on{background:var(--rd);border-color:var(--rd);color:#fff}
+.crits{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.crits span{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 8px;border:1px solid var(--line)}.crits .y{color:#a7f3d0;border-color:#34d39955}.crits .n{color:#ffb3bb;border-color:#ff6b7a55}
+.lbl{font-size:12px;font-weight:800;margin-top:8px}.lbl.r{color:var(--rd)}.lbl.y{color:var(--yl)}
+.names{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:12px}.names label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.names input{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:12px;padding:11px 12px;font-size:16px;font-weight:700;outline:none;width:100%}.names input:focus{border-color:#22d3ee}
+.swp{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:12px;height:44px;width:44px;font-size:18px;cursor:pointer;transition:transform .25s}.swp:hover{transform:rotate(180deg)}
+.pickb{cursor:default}.pickb select{position:relative;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:10px;padding:8px;font-size:13px}.go2{position:relative;margin-top:8px;width:100%;border:0;border-radius:10px;padding:9px;font-weight:800;background:#a78bfa;color:#1a1033;cursor:pointer}
+.exam-t{background:linear-gradient(135deg,#22d3ee30,var(--card) 60%)!important;border-color:#22d3ee55!important;margin-top:10px}
+.dd{padding:8px;display:flex;flex-direction:column;gap:6px}.dd[hidden]{display:none!important}.dd button{border:1px solid var(--line)!important;background:var(--card2)!important;border-radius:12px!important;box-shadow:0 2px 8px #0005;padding:12px 14px!important}.dd button:hover{border-color:#ffffff40!important;background:#262d52!important}
+.dd button:nth-child(2){margin-top:6px;position:relative}.dd button:nth-child(2)::before{content:"";position:absolute;left:4px;right:4px;top:-10px;height:1px;background:var(--line)}
 .stp{display:inline-flex;align-items:center;gap:6px;margin:14px 2px 7px;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px;letter-spacing:.02em;color:var(--h);background:color-mix(in srgb,var(--h) 16%,transparent);border:1px solid color-mix(in srgb,var(--h) 45%,transparent)}
 .ln+.stp{margin-top:16px}
 .hero[style*="--cc"]{background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 30%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,var(--cc) 50%,transparent)}.hero[style*="--cc"] .k{color:var(--cc)}
@@ -302,7 +317,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 let R=null,T0=0,TI=null;
 const HK='ccap-secourisme-hist-v1';let H={ep:{},q:{},sessions:0};try{const r=localStorage.getItem(HK);if(r)H=Object.assign(H,JSON.parse(r))}catch(e){}
 function hsave(){try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}}
-function record(it){if(!it||it.rec)return;if(it.kind==='ep'){const ks=Object.keys(it.st);if(!ks.length)return;const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,p=Math.round(100*d/n);const h=H.ep[it.e.id]||{n:0,best:0,last:0,miss:{}};h.n++;h.last=p;h.best=Math.max(h.best,p);h.t=Date.now();
+function record(it){if(!it||it.rec||(R&&R.exam))return;if(it.kind==='ep'){const ks=Object.keys(it.st);if(!ks.length)return;const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,p=Math.round(100*d/n);const h=H.ep[it.e.id]||{n:0,best:0,last:0,miss:{}};h.n++;h.last=p;h.best=Math.max(h.best,p);h.t=Date.now();
   it.lines.forEach((l,k)=>{if(it.st[k]===2)h.miss[l]=(h.miss[l]||0)+1;else if(it.st[k]===1&&h.miss[l])h.miss[l]=Math.max(0,h.miss[l]-1)});H.ep[it.e.id]=h}
  else{if(it.st==null)return;const k=it.q[0],h=H.q[k]||{ok:0,ko:0,last:0};if(it.st===1){h.ok++;h.last=1}else{h.ko++;h.last=2}H.q[k]=h}it.rec=1;hsave()}
 function weakEps(){return ALL.map(e=>({e,h:H.ep[e.id]})).filter(x=>x.h&&(x.h.last<100||Object.values(x.h.miss).some(v=>v>0))).sort((a,b)=>a.h.last-b.h.last)}
@@ -317,15 +332,44 @@ function openSlot(){let o=document.getElementById('slotov');if(o)return;document
 
 function startChrono(){T0=Date.now();clearInterval(TI);$('#chrono').style.display='';TI=setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000);$('#chrono').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
 function stopChrono(){clearInterval(TI)}
-function mkEp(e,evo){const lines=[],heads={};let ph=null;e.s.forEach(x=>{if(x[0]==='#'){ph=x.slice(1);return}if(ph!=null){heads[lines.length]=ph;ph=null}lines.push(x)});const it={kind:'ep',e,lines,heads,evoAt:-1,shown:0,st:{}};it.sc=e.scs?pick(e.scs):e.sc;if(e.evo||evo){const v=pick(EVO);it.evo=v;it.evoAt=it.lines.length;it.lines.push(...v.s)}return it}
+function mkEp(e,evo,noevo){const lines=[],heads={};let ph=null;e.s.forEach(x=>{if(x[0]==='#'){ph=x.slice(1);return}if(ph!=null){heads[lines.length]=ph;ph=null}lines.push(x)});const it={kind:'ep',e,lines,heads,evoAt:-1,shown:0,st:{}};it.sc=e.scs?pick(e.scs):e.sc;if(!noevo&&(e.evo||evo)){const v=pick(EVO);it.evo=v;it.evoAt=it.lines.length;it.lines.push(...v.s)}return it}
 function mkQ(q){return{kind:'q',q,show:false,st:null}}
 function diverse(n,excl){const pool=shuffle(EPREUVES.filter(e=>!excl.includes(e.id)));const out=[],cats=new Set();
  for(const e of pool){if(out.length>=n)break;if(!cats.has(e.cat)){out.push(e);cats.add(e.cat)}}
  for(const e of pool){if(out.length>=n)break;if(!out.includes(e))out.push(e)}return out}
 const GASPS_Q=QUESTIONS.find(q=>q[0].includes('GASPS'));
-function oral(){const rcp=Math.random()<.8?RCP_AVEC:RCP_SANS;const n=Math.random()<.5?2:3;
+const EXK='ccap-exam-names';let EXN={ex:'',ca:''};try{EXN=Object.assign(EXN,JSON.parse(localStorage.getItem(EXK)||'{}'))}catch(e){}
+const PNC2={rcpa:['Quand le candidat alerte : vous apportez le DSA et le BAVU en mains propres et vous dites « L\'O₂ est là ».','« Prenez le relais » : vous mimez les compressions.','Analyse : vous vous écartez, mains levées.','Après le choc, sur demande : vous reprenez 30 compressions en comptant à voix haute.','2ᵉ analyse : vous annoncez « Choc non conseillé ».','« Faites un bilan respiratoire » : vous faites la LVA + 10″ et vous dites « Le PAX ne respire pas ».','À la fin : si une évolution est prévue (encadré jaune), annoncez-la, puis dites « Merci » pour arrêter.'],
+ rcps:['Dès l\'alerte, annoncez : « Il n\'y a pas de DSA ».','À la fin : annoncez l\'évolution (encadré jaune), puis dites « Merci ».'],rcpe:['Dès l\'alerte, annoncez : « Il n\'y a pas de DSA ».'],rcpn:[]};
+const CRIT=[['pro','Attitude professionnelle'],['voc','Vocabulaire adapté (« responsable de cabine »…)'],['chrono','Respect de la chronologie'],['manip','Manipulation sûre et précise']];
+function examV(){stopChrono();$('#chrono').style.display='none';R=null;setHead('exam');scrollTo(0,0);
+ const ppl=Object.entries(H.people||{}).sort((a,b)=>(b[1].at(-1)?.date||0)-(a[1].at(-1)?.date||0));
+ $('#m').innerHTML=`<div class="hero" style="--cc:#22d3ee"><div class="k">Mode examinateur · binôme</div><h2>Qui passe l'oral ?</h2><div class="src">L'examinateur tient le téléphone et coche pendant que le candidat fait l'épreuve.</div></div>
+ <div class="names"><label>🧑‍⚖️ Examinateur<input id="exN" value="${EXN.ex}" placeholder="Prénom"></label><button class="swp" data-a="swapn" title="Inverser">⇅</button><label>🎓 Candidat<input id="caN" value="${EXN.ca}" placeholder="Prénom"></label></div>
+ <button class="big hero2" style="--c:#22d3ee" data-a="exoral"><span class="e">🎓</span><b>Oral blanc complet</b><span>RCP + évolution · pouls · 2 à 3 exercices · 5 questions</span></button>
+ <div class="grid2"><button class="big" style="--c:#fbbf24" data-a="exrand"><span class="e">🎲</span><b>Épreuve au hasard</b><span>1 parmi ${ALL.length}</span></button>
+ <div class="big pickb" style="--c:#a78bfa"><span class="e">📋</span><b>Épreuve choisie</b><select id="exSel">${ALL.map(e=>`<option value="${e.id}">${e.t}</option>`).join('')}</select><button class="go2" data-a="expick">Lancer →</button></div></div>
+ ${ppl.length?`<div class="sec">Historique du binôme</div>`+ppl.map(([n,l])=>`<div class="res"><h3>🎓 ${n}<span>${l.length} oral(s)</span></h3><ul style="color:#ddd">${l.slice(-5).reverse().map(x=>`<li>${new Date(x.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})} · ${x.titre} · <b style="color:${x.elim?'var(--rd)':x.pct>=80?'var(--gr)':x.pct>=60?'var(--yl)':'var(--rd)'}">${x.elim?'⛔ éliminé':x.pct+' %'}</b>${x.ex?` · exam. ${x.ex}`:''}</li>`).join('')}</ul></div>`).join(''):''}`;
+ $('#f').innerHTML='';const sv=()=>{EXN={ex:$('#exN').value.trim(),ca:$('#caN').value.trim()};try{localStorage.setItem(EXK,JSON.stringify(EXN))}catch(e){}};$('#exN').oninput=sv;$('#caN').oninput=sv}
+function exStart(kind,pickId,items){EXN={ex:($('#exN')?.value||EXN.ex).trim(),ca:($('#caN')?.value||EXN.ca).trim()};try{localStorage.setItem(EXK,JSON.stringify(EXN))}catch(e){}
+ if(!items){if(kind==='oral'){oral(true);items=R.items}else if(kind==='rand'){const e=pick(ALL);items=[mkEp(e,e.cat==='RCP'&&!['rcpe','rcpn'].includes(e.id))]}else{const e=ALL.find(x=>x.id===pickId);items=[mkEp(e,e.cat==='RCP'&&!['rcpe','rcpn'].includes(e.id))]}}
+ items.forEach(it=>{if(it.kind==='ep'){it.shown=it.lines.length;it.crit={}}else it.show=true});
+ R={title:kind==='oral'?'Oral blanc complet':'Épreuve',exam:{...EXN},kind,pickId,items,i:0};startChrono();show()}
+function exClone(it){if(it.kind==='q')return mkQ(it.q);const n=mkEp(it.e,false,true);n.sc=it.sc;if(it.evo){n.evo=it.evo;n.evoAt=n.lines.length;n.lines.push(...it.evo.s)}return n}
+function exEnd(){stopChrono();const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,elim=false,h='';
+ R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,v=Object.values(it.st),d=v.filter(x=>x===1).length,ds=v.filter(x=>x===3).length;ok+=d+ds;tot+=n;if(it.crit.elim)elim=true;
+   const miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m),dis=it.lines.filter((_,k)=>it.st[k]===3).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);
+   h+=`<div class="res"><h3>${it.e.t}${it.evo?' · '+it.evo.t.split(':')[0]:''}<span>${it.crit.elim?'⛔':Math.round(100*(d+ds)/n)+' %'}</span></h3>
+   <div class="crits">${CRIT.map(([k,l])=>`<span class="${it.crit[k]?'y':'n'}">${it.crit[k]?'✓':'✗'} ${l.split(' (')[0]}</span>`).join('')}</div>
+   ${miss.length?`<div class="lbl r">✗ Oublié</div><ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}${dis.length?`<div class="lbl y">⚠ Dans le désordre</div><ul style="color:#fde68a">${dis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`}
+  else{tot++;if(it.st===1)ok++;h+=`<div class="res"><h3>❓ ${it.q[0]}<span style="color:${it.st===1?'var(--gr)':'var(--rd)'}">${it.st===1?'✓':'✗'}</span></h3>${it.st===1?'':`<ul style="color:#ddd"><li>${it.q[1]}</li></ul>`}</div>`}});
+ const pct=tot?Math.round(100*ok/tot):0;
+ if(!R.saved){H.people=H.people||{};const ca=R.exam.ca||'Candidat';(H.people[ca]=H.people[ca]||[]).push({date:Date.now(),pct,elim,titre:R.title==='Oral blanc complet'?'Oral blanc':R.items[0].e?.t||'Épreuve',ex:R.exam.ex,sec:s});hsave();R.saved=1}
+ $('#m').innerHTML=`<div class="hero" style="text-align:center;--cc:${elim?'#ff6b7a':'#22d3ee'}"><div class="k">🎓 ${R.exam.ca||'Candidat'} · examinateur ${R.exam.ex||'—'} · ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')}</div>${elim?'<div class="score" style="background:none;color:var(--rd);-webkit-text-fill-color:var(--rd)">⛔ Éliminé</div><div class="src">Mise en danger signalée par l\'examinateur</div>':`<div class="score">${pct} %</div><div class="src">${ok} / ${tot} étapes faites (⚠ dans le désordre compté fait)</div>`}</div>`+h;
+ $('#f').innerHTML=`<button data-a="exhome">⌂ Binôme</button><button class="p" data-a="exswap">🔄 Inverser les rôles</button>`}
+function oral(exam){const rcp=Math.random()<.8?RCP_AVEC:RCP_SANS;const n=Math.random()<.5?2:3;
  const qs=[GASPS_Q,...shuffle(QUESTIONS.filter(q=>q!==GASPS_Q)).slice(0,4)];
- R={title:'Oral blanc complet',items:[mkEp(rcp,true),mkEp(pick(POULS)),...diverse(n,['rcpe','rcpn']).map(e=>mkEp(e)),...shuffle(qs).map(mkQ)],i:0};startChrono();show()}
+ R={title:'Oral blanc complet',items:[mkEp(rcp,true),mkEp(pick(POULS)),...diverse(n,['rcpe','rcpn']).map(e=>mkEp(e)),...shuffle(qs).map(mkQ)],i:0};if(exam)return;startChrono();show()}
 let BAG=[];
 function infNext(){if(!BAG.length)BAG=shuffle(ALL.map(e=>({e})));const x=BAG.pop();return x.e?mkEp(x.e,x.e.cat==='RCP'&&!['rcpe','rcpn'].includes(x.e.id)):mkQ(x.q)}
 function infinite(){BAG=[];R={title:'Oral à l\'infini',inf:true,items:[infNext()],i:0};startChrono();show()}
@@ -363,6 +407,7 @@ function homeV(){setHead('home');stopChrono();$('#chrono').style.display='none';
  <button class="big" style="--c:#34d399" data-a="quiz"><span class="e">❓</span><b>Questions de cours</b><span>10 parmi ${QUESTIONS.length}</span></button>
  <button class="big" style="--c:#22d3ee" data-a="slot"><span class="e">🎰</span><b>Slot des procédures</b><span>Procédure + variable</span></button>
  </div>
+ <button class="big exam-t" style="--c:#22d3ee" data-a="exam"><span class="e">👥</span><b>Mode examinateur</b><span>En binôme : un ami passe l'oral, tu coches · prénoms · critères DGAC · inversion des rôles</span></button>
  ${we.length||wq.length?`<button class="big" style="--c:#ff6b7a" data-a="weak"><span class="e">🎯</span><b>Mes points faibles</b><span>${we.length} épreuve(s) à reprendre · ${wq.length} question(s) ratée(s)${we[0]?` · pire : ${we[0].e.t} (${we[0].h.last} %)`:''}</span></button>`:''}
  <div class="sec">Choisir une épreuve</div><div class="list">${Object.entries(cats).map(([c,l])=>`<div class="sec" style="margin-top:10px;color:${CATC[c]}">${c}</div>`+l.map(e=>`<button data-e="${e.id}" style="--cc:${CATC[e.cat]}">${e.t}${badge(e)}</button>`).join('')).join('')}</div>
  `;
@@ -373,21 +418,26 @@ function vidBlock(e,it){const V=VIDEOS[e.id];if(!V)return '';
 function HCOL(h){return h[0]==='①'?'#60a5fa':h[0]==='②'?'#ff6b7a':h[0]==='③'?'#34d399':h[0]==='④'?'#c084fc':h.startsWith('Install')?'#c084fc':'#fbbf24'}
 const CATC={RCP:'#ff6b7a',Inconscient:'#60a5fa',Malaise:'#fbbf24',Obstruction:'#22d3ee',Soins:'#fb923c',Fractures:'#a78bfa',Écharpes:'#f472b6',Gestes:'#34d399',Pouls:'#f59e0b'};
 function dots(){if(R.inf){let ok=0,tot=0;R.items.slice(0,R.i).forEach(it=>{if(it.kind==='q'){tot++;if(it.st===1)ok++}else{tot+=it.lines.length;ok+=Object.values(it.st).filter(v=>v===1).length}});return `<div class="tip"><span>♾️ ${R.i} faite(s)</span>${tot?`<span>✓ ${Math.round(100*ok/tot)} %</span>`:''}<span data-a="stop" style="cursor:pointer;color:var(--rd);font-weight:800">■ Arrêter et voir le bilan</span></div>`}return `<div class="dots">${R.items.map((it,k)=>`<i class="${k<R.i?'d':k===R.i?'c':''}"></i>`).join('')}</div>`}
-function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='';const it=R.items[R.i];if(!it)return end();
+function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='';const it=R.items[R.i];if(!it)return R.exam?exEnd():end();const X=R.exam;
  const lbl=R.inf?`∞ · n° ${R.i+1}`:R.items.length>1?`${R.i+1} / ${R.items.length}`:'Épreuve';
  if(it.kind==='ep'){const e=it.e;
-  let h=dots()+`<div class="hero" style="--cc:${CATC[e.cat]||'#ff9a4d'}"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div>${vidBlock(e,it)}<div class="sc"><b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}</div></div>
-  <div class="tip"><span>🎬 Fais l'épreuve en disant tout à voix haute</span><span>🗣️ à dire</span><span>🖐️ geste</span><span>👆 1× ✓ · 2× ✗ oublié</span></div>`;
-  it.lines.forEach((l,k)=>{if(k>=it.shown)return;if(it.heads[k]!=null){const hh=it.heads[k],c=HCOL(hh);h+=`<div class="stp" style="--h:${c}">${hh}</div>`}if(k===it.evoAt)h+=`<div class="evo">↳ L'examinateur annonce : ${it.evo.t}</div>`;const v=it.st[k];
-   const act=l[0]==='!',txt=act?l.slice(1):l,sp=!act&&txt.includes('«');h+=`<div class="ln ${v===1?'ok':v===2?'ko':''} ${act?'act':''}" data-l="${k}"><span class="n">${k+1}</span><span class="bx">${v===1?'✓':v===2?'✗':''}</span><span class="ic">${act?'🖐️':sp?'🗣️':''}</span><span>${txt}</span></div>`});
+  const matX=!e.mat?'':e.mat.startsWith('AVEC')?'🤐 Ne dites rien sur le DSA (= le DSA est là)':e.mat.includes('Il n')?'📢 Annoncez : « Il n\'y a pas de DSA »':'Pas de DSA pour le nourrisson';
+  let h=(X?`<div class="exbar">🧑‍⚖️ ${X.ex||'Examinateur'} → 🎓 <b>${X.ca||'Candidat'}</b></div>`:'')+dots()+`<div class="hero" style="--cc:${CATC[e.cat]||'#ff9a4d'}"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div>${X?'':vidBlock(e,it)}<div class="sc">${X?`<b>📢 À lire au candidat :</b> « ${it.sc} »${matX?`<br><b>🔧</b> <span style="font-weight:800">${matX}</span>`:''}`:`<b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}`}</div></div>
+  ${X&&PNC2[e.id]&&PNC2[e.id].length?`<div class="pnc2"><b>🎭 Vos répliques de PNC 2</b><ul>${PNC2[e.id].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+  <div class="tip">${X?'<span>👆 1× ✓ fait</span><span>2× ✗ oublié</span><span>3× ⚠ dans le désordre</span>':'<span>🎬 Fais l\'épreuve en disant tout à voix haute</span><span>🗣️ à dire</span><span>🖐️ geste</span><span>👆 1× ✓ · 2× ✗ oublié</span>'}</div>`;
+  it.lines.forEach((l,k)=>{if(k>=it.shown)return;if(it.heads[k]!=null){const hh=it.heads[k],c=HCOL(hh);h+=`<div class="stp" style="--h:${c}">${hh}</div>`}if(k===it.evoAt)h+=`<div class="evo">${X?'📢 Annoncez au candidat : ':'↳ L\'examinateur annonce : '}${it.evo.t}</div>`;const v=it.st[k];
+   const act=l[0]==='!',txt=act?l.slice(1):l,sp=!act&&txt.includes('«');h+=`<div class="ln ${v===1?'ok':v===2?'ko':v===3?'ds':''} ${act?'act':''}" data-l="${k}"><span class="n">${k+1}</span><span class="bx">${v===1?'✓':v===2?'✗':v===3?'⚠':''}</span><span class="ic">${act?'🖐️':sp?'🗣️':''}</span><span>${txt}</span></div>`});
   if(it.shown<it.lines.length)h+=`<div class="hid">${it.lines.length-it.shown} phrase(s) cachée(s)</div>`;
+  if(X)h+=`<div class="critb"><b>Critères de la DGAC</b> <span>(manuel p. 1)</span>${CRIT.map(([k,l])=>`<button class="cr ${it.crit[k]?'on':''}" data-c="${k}">${it.crit[k]?'✓':'○'} ${l}</button>`).join('')}<button class="cr el ${it.crit.elim?'on':''}" data-c="elim">⛔ Mise en danger = éliminatoire</button></div>`;
   $('#m').innerHTML=h;
+  if(X){$('#f').innerHTML=`<button class="p" data-a="go">${R.i<R.items.length-1?'Suivant →':'Voir le bilan'}</button>`;return}
   $('#f').innerHTML=it.shown<it.lines.length?`<button data-a="all">Tout afficher</button><button class="p" data-a="next1">Phrase suivante ↓</button>`:`<button data-a="allok">✓ Tout dit</button><button class="p" data-a="go">${R.i<R.items.length-1?'Suivant →':'Voir le bilan'}</button>`;
  }else{const q=it.q;
   let h=dots()+`<div class="hero" style="background:linear-gradient(135deg,#34d39933,var(--card) 70%);border-color:#34d39955"><div class="k" style="color:var(--gr)">${lbl} · Question de cours</div><div class="q">${q[0]}</div></div>`;
-  h+=it.show?`<div class="ans">${q[1]}<span class="s">📖 ${q[2]}</span></div>`:`<div class="tip"><span>🗣️ Réponds à voix haute, puis vérifie</span></div>`;
+  if(X)h=`<div class="exbar">🧑‍⚖️ ${X.ex||'Examinateur'} → 🎓 <b>${X.ca||'Candidat'}</b></div>`+h.replace('Question de cours','📢 Posez la question');
+  h+=it.show?`<div class="ans">${X?'<b style="color:var(--mut);font-size:12px">RÉPONSE ATTENDUE</b><br>':''}${q[1]}<span class="s">📖 ${q[2]}</span></div>`:`<div class="tip"><span>🗣️ Réponds à voix haute, puis vérifie</span></div>`;
   $('#m').innerHTML=h;
-  $('#f').innerHTML=it.show?`<button class="r" data-a="qko">✗ À revoir</button><button class="g" data-a="qok">✓ Je savais</button>`:`<button class="p" data-a="qshow">Voir la réponse</button>`;
+  $('#f').innerHTML=it.show?(X?`<button class="r" data-a="qko">✗ Faux / incomplet</button><button class="g" data-a="qok">✓ Bonne réponse</button>`:`<button class="r" data-a="qko">✗ À revoir</button><button class="g" data-a="qok">✓ Je savais</button>`):`<button class="p" data-a="qshow">Voir la réponse</button>`;
  }}
 function end(){stopChrono();R.items.forEach(record);if(!R.counted){H.sessions++;R.counted=1;hsave()}const s=Math.floor((Date.now()-T0)/1000);let ok=0,tot=0,h='';
  R.items.forEach(it=>{if(it.kind==='ep'){const n=it.lines.length,d=Object.values(it.st).filter(v=>v===1).length,miss=it.lines.filter((_,k)=>it.st[k]===2).map(m=>m[0]==='!'?'🖐️ '+m.slice(1):'🗣️ '+m);ok+=d;tot+=n;
@@ -399,9 +449,15 @@ document.addEventListener('click',ev=>{
  const vb=ev.target.closest('[data-v]');if(vb&&R){const it=R.items[R.i];const k=+vb.dataset.v;it.vid=it.vid===k?null:k;const y=scrollY;show();scrollTo(0,y);return}
  const a=ev.target.closest('[data-a]')?.dataset.a, e=ev.target.closest('[data-e]'), l=ev.target.closest('[data-l]');
  if(e){single(ALL.find(x=>x.id===e.dataset.e));return}
- if(l&&R){const it=R.items[R.i];const k=+l.dataset.l;it.st[k]=((it.st[k]||0)+1)%3;if(!it.st[k])delete it.st[k];show();window.scrollTo(0,document.body.scrollHeight);return}
+ if(l&&R){const it=R.items[R.i];const k=+l.dataset.l;it.st[k]=((it.st[k]||0)+1)%(R.exam?4:3);if(!it.st[k])delete it.st[k];const y=scrollY;show();if(R.exam)scrollTo(0,y);else window.scrollTo(0,document.body.scrollHeight);return}
+ const cr=ev.target.closest('[data-c]');if(cr&&R){const it=R.items[R.i];it.crit[cr.dataset.c]=!it.crit[cr.dataset.c];const y=scrollY;show();scrollTo(0,y);return}
  if(!a)return;const it=R&&R.items[R.i];
- if(a==='weak')weak();else if(a==='slot')openSlot();else if(a==='reset'){ask('↺','Remettre à zéro la progression ?','Scores, oraux blancs et erreurs seront effacés.',()=>{H={ep:{},q:{},sessions:0};hsave();homeV()})}else if(a==='errs')errsV();else if(a==='clrerr'){ask('🧹','Effacer toutes tes erreurs ?','Les phrases oubliées et les questions ratées seront effacées. Tes scores restent.',()=>{clearErr();if(VIEW==='errs')errsV();else homeV()})}else if(a==='oral')oral();else if(a==='inf')infinite();else if(a==='quiz')quiz();else if(a==='home')homeV();
+ if(a==='exam')examV();else if(a==='exoral')exStart('oral');else if(a==='exrand')exStart('rand');else if(a==='expick')exStart('pick',$('#exSel').value);else if(a==='exhome')examV();
+ else if(a==='swapn'){const x=$('#exN').value;$('#exN').value=$('#caN').value;$('#caN').value=x;$('#exN').dispatchEvent(new Event('input'))}
+ else if(a==='exswap'){const old=R;EXN={ex:old.exam.ca,ca:old.exam.ex};try{localStorage.setItem(EXK,JSON.stringify(EXN))}catch(e){}
+  const q=document.createElement('div');q.id='qbox';q.style.position='fixed';q.style.zIndex=80;q.innerHTML=`<div class="qin"><div class="qic">🔄</div><b>${EXN.ca||'Candidat'} passe l'oral</b><span>Examinateur : ${EXN.ex||'—'}</span><div class="qbt" style="flex-direction:column"><button id="qsame">Mêmes épreuves</button><button id="qnew" style="background:linear-gradient(135deg,var(--a),var(--a2));color:#1a0d05">Nouveau tirage</button></div></div>`;document.body.appendChild(q);
+  document.getElementById('qsame').onclick=()=>{q.remove();exStart(old.kind,old.pickId,old.items.map(exClone))};document.getElementById('qnew').onclick=()=>{q.remove();exStart(old.kind==='pick'?'rand':old.kind)}}
+ else if(a==='weak')weak();else if(a==='slot')openSlot();else if(a==='reset'){ask('↺','Remettre à zéro la progression ?','Scores, oraux blancs et erreurs seront effacés.',()=>{H={ep:{},q:{},sessions:0};hsave();homeV()})}else if(a==='errs')errsV();else if(a==='clrerr'){ask('🧹','Effacer toutes tes erreurs ?','Les phrases oubliées et les questions ratées seront effacées. Tes scores restent.',()=>{clearErr();if(VIEW==='errs')errsV();else homeV()})}else if(a==='oral')oral();else if(a==='inf')infinite();else if(a==='quiz')quiz();else if(a==='home')homeV();
  else if(a==='rand')single(pick(ALL));
  else if(a==='next1'){it.shown++;show();window.scrollTo(0,document.body.scrollHeight)}
  else if(a==='all'){it.shown=it.lines.length;show()}
