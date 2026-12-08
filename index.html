@@ -14,7 +14,7 @@ header .tt{flex:1;font-weight:800;font-size:17px;line-height:1.15}header .tt sma
 .chip{font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;white-space:nowrap}
 .home{border:0;background:none;color:var(--mut);font-size:20px;padding:2px 4px}
 main{padding:14px;max-width:720px;margin:0 auto}
-.big{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.big{transition:transform .2s cubic-bezier(.2,1.2,.4,1),box-shadow .2s,border-color .2s;cursor:pointer;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
 .big:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c,#8fa3ff) 0%,transparent 55%);opacity:.18}
 .big .e{font-size:26px;display:block;margin-bottom:4px;position:relative}.big b{font-size:18px;display:block;position:relative;color:#fff}.big span{font-size:13px;color:var(--mut);position:relative;display:block;margin-top:2px}
 .sec{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;margin:18px 4px 8px}
@@ -44,8 +44,35 @@ main{padding:14px;max-width:720px;margin:0 auto}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .big{margin:0}.grid2 .big b{font-size:16px}
 .hero2 b{font-size:20px!important}
 .rst{border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:7px 14px;font-weight:700;font-size:12.5px}
-#slotov{position:fixed;inset:0;z-index:50;background:#000}#slotov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#slotx{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:99px;padding:10px 18px;font-weight:800;background:rgba(11,14,26,.88);color:#fff;border:1px solid #ffffff33;backdrop-filter:blur(10px)}
+#slotov{position:fixed;inset:0;z-index:50;background:#0b0e1a;animation:fade .25s}#slotov iframe{position:absolute;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top));width:100%;height:calc(100% - 52px - env(safe-area-inset-top));border:0}
+.sbar{position:absolute;left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;gap:12px;background:#0b0e1a;border-bottom:1px solid #ffffff14;color:#fff;font-size:15px}
+.sbar b{flex:1;text-align:center;margin-right:84px}
+#qbox{position:absolute;inset:0;z-index:5;background:#0008;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;animation:fade .2s}
+.qin{width:min(320px,86vw);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center;animation:pop .25s cubic-bezier(.2,1.4,.4,1)}
+.qin .qic{font-size:40px}.qin b{display:block;font-size:17px;margin:6px 0 4px;color:#fff}.qin span{font-size:13px;color:var(--mut)}
+.qbt{display:flex;gap:10px;margin-top:16px}.qbt button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s,filter .15s}
+#qno{background:var(--card2);color:var(--tx);border:1px solid var(--line)}#qyes{background:linear-gradient(135deg,var(--a),var(--a2));color:#1a0d05}.qbt button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+#slotx{display:flex;align-items:center;gap:6px;border:1px solid #ffffff26;background:var(--card);color:#fff;border-radius:12px;padding:6px 11px;font-weight:800;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}#slotx:hover{background:#ff6b7a33;transform:translateY(-1px)}#slotx .door{font-size:18px;transition:transform .25s}#slotx:hover .door{transform:rotate(-12deg) scale(1.15)}
+.big:hover{transform:translateY(-3px);border-color:var(--c,#ff9a4d);box-shadow:0 10px 26px -8px var(--c,#ff9a4d)}.big:active{transform:scale(.98)}
+.big .e{transition:transform .25s}.big:hover .e{transform:scale(1.18) rotate(-6deg)}
+.list button{transition:transform .15s,border-color .15s,background .15s;cursor:pointer}.list button:hover{transform:translateX(4px);border-color:var(--a);background:var(--card2)}
+.foot button{transition:transform .15s,filter .15s;cursor:pointer}.foot button:hover{transform:translateY(-2px);filter:brightness(1.1)}.foot button:active{transform:scale(.97)}
+.ln{transition:background .15s,border-color .15s,transform .12s}.ln:hover{border-color:#ffffff40}.ln:active{transform:scale(.99)}
+.vb{transition:transform .15s,background .15s;cursor:pointer}.vb:hover{transform:translateY(-1px);background:#ff6b7a44}
+.home{transition:transform .2s;cursor:pointer}.home:hover{transform:scale(1.2)}
+.kpis div{transition:transform .2s}.exam:hover .kpis div{transform:translateY(-2px)}
+#m>*{animation:rise .35s both}#m>*:nth-child(2){animation-delay:.04s}#m>*:nth-child(3){animation-delay:.08s}#m>*:nth-child(4){animation-delay:.12s}#m>*:nth-child(5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.foot:empty{display:none}
+.door,.dots3{border:1px solid #ffffff22;background:var(--card);color:#fff;border-radius:12px;width:40px;height:38px;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s,background .2s}
+.door:hover{background:#ff6b7a33;transform:rotate(-8deg) scale(1.08)}.dots3{font-size:22px;font-weight:900;line-height:1}.dots3:hover{background:var(--card2);transform:scale(1.08)}
+.dd{position:absolute;right:12px;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:250px;box-shadow:0 18px 40px #000a;animation:pop .2s cubic-bezier(.2,1.4,.4,1);z-index:60}
+.dd button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);font-weight:700;font-size:14.5px;padding:11px 12px;border-radius:11px;cursor:pointer;transition:background .15s,transform .15s}.dd button:hover{background:var(--card2);transform:translateX(3px)}
+.dd button:nth-child(2),.dd button:nth-child(3){color:#ffb3bb}
+.errbar{position:sticky;top:64px;z-index:4;display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(21,26,46,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.errbar b{display:block;font-size:17px;color:#fff}.errbar span{font-size:12.5px;color:var(--mut)}
+.errbar button{border:1px solid #ff6b7a77;background:#ff6b7a22;color:#ffd0d5;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;transition:transform .15s}.errbar button:hover{transform:translateY(-2px)}
 .hid{padding:14px;border-radius:14px;border:1px dashed #4b527e;color:var(--mut);text-align:center;font-weight:700;margin-bottom:7px}
 .evo{margin:14px 0 8px;font-weight:800;color:var(--yl);font-size:14px}
 .ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;animation:in .25s}
@@ -61,7 +88,7 @@ main{padding:14px;max-width:720px;margin:0 auto}
 .score{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tip{font-size:12.5px;color:var(--mut);margin:4px 2px 12px;display:flex;gap:6px;flex-wrap:wrap}.tip span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 </style></head><body>
-<header><img class="logo" src="icon-192.png" alt=""><div class="tt">CCAP Secourisme<small>CCA blanc · ce qui doit être dit</small></div><span class="chip" id="chrono" style="display:none">⏱ 0:00</span><button class="home" id="home" title="Accueil">⌂</button></header>
+<header><button class="door" id="door" title="Quitter" style="display:none">🚪</button><img class="logo" src="icon-192.png" alt=""><div class="tt">CCAP Secourisme</div><span class="chip" id="chrono" style="display:none">⏱ 0:00</span><button class="dots3" id="menu" title="Menu">⋮</button><div class="dd" id="dd" hidden><button data-a="errs">📕 Mes erreurs</button><button data-a="clrerr">🧹 Effacer mes erreurs</button><button data-a="reset">↺ Remettre à zéro la progression</button></div></header>
 <main id="m"></main><div class="foot" id="f"></div>
 <script>
 // Oral blanc secourisme — ce qui doit être DIT, d'après les fiches J1/J2 et le manuel (pages imprimées)
@@ -278,7 +305,12 @@ function record(it){if(!it||it.rec)return;if(it.kind==='ep'){const ks=Object.key
 function weakEps(){return ALL.map(e=>({e,h:H.ep[e.id]})).filter(x=>x.h&&(x.h.last<100||Object.values(x.h.miss).some(v=>v>0))).sort((a,b)=>a.h.last-b.h.last)}
 function weakQs(){return QUESTIONS.filter(q=>H.q[q[0]]&&H.q[q[0]].last===2)}
 function weak(){const E=weakEps().slice(0,6).map(x=>mkEp(x.e,x.e.cat==='RCP'&&!['rcpe','rcpn'].includes(x.e.id))),Q=weakQs().slice(0,6).map(mkQ);if(!E.length&&!Q.length)return;R={title:'Points faibles',items:[...E,...Q],i:0};startChrono();show()}
-function openSlot(){let o=document.getElementById('slotov');if(!o){o=document.createElement('div');o.id='slotov';o.innerHTML='<iframe src="slot.html" title="Slot des procédures"></iframe><button id="slotx">✕ Fermer le slot</button>';document.body.appendChild(o);document.getElementById('slotx').onclick=()=>o.remove()}}
+function openSlot(){let o=document.getElementById('slotov');if(o)return;document.getElementById('dd').hidden=true;o=document.createElement('div');o.id='slotov';
+ o.innerHTML='<div class="sbar"><button id="slotx" title="Quitter le slot"><span class="door">🚪</span>Quitter</button><b>🎰 Slot des procédures</b></div><iframe src="slot.html" title="Slot des procédures"></iframe>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';
+ document.getElementById('slotx').onclick=()=>{if(document.getElementById('qbox'))return;const q=document.createElement('div');q.id='qbox';
+  q.innerHTML='<div class="qin"><div class="qic">🚪</div><b>Êtes-vous sûr de vouloir quitter ?</b><span>Tu reviens au menu d\'accueil.</span><div class="qbt"><button id="qno">Non</button><button id="qyes">Oui</button></div></div>';
+  o.appendChild(q);document.getElementById('qno').onclick=()=>q.remove();document.getElementById('qyes').onclick=()=>{o.remove();document.body.style.overflow='';homeV()}}}
 
 function startChrono(){T0=Date.now();clearInterval(TI);$('#chrono').style.display='';TI=setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000);$('#chrono').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
 function stopChrono(){clearInterval(TI)}
@@ -296,16 +328,31 @@ function infNext(){if(!BAG.length)BAG=shuffle(ALL.map(e=>({e})));const x=BAG.pop
 function infinite(){BAG=[];R={title:'Oral à l\'infini',inf:true,items:[infNext()],i:0};startChrono();show()}
 function single(e){R={title:'Épreuve',items:[mkEp(e)],i:0};startChrono();show()}
 function quiz(){R={title:'Questions de cours',items:shuffle(QUESTIONS).slice(0,10).map(mkQ),i:0};stopChrono();$('#chrono').style.display='none';show()}
+let VIEW='home';
+function setHead(act){VIEW=act;document.getElementById('door').style.display=act==='home'?'none':'';document.getElementById('menu').style.display=act==='home'?'':'none';document.getElementById('dd').hidden=true}
+function ask(ic,title,sub,yes){if(document.getElementById('qbox'))return;const q=document.createElement('div');q.id='qbox';q.style.position='fixed';q.style.zIndex=80;
+ q.innerHTML=`<div class="qin"><div class="qic">${ic}</div><b>${title}</b><span>${sub}</span><div class="qbt"><button id="qno">Non</button><button id="qyes">Oui</button></div></div>`;document.body.appendChild(q);
+ document.getElementById('qno').onclick=()=>q.remove();document.getElementById('qyes').onclick=()=>{q.remove();yes()}}
+function clearErr(){Object.values(H.ep).forEach(h=>h.miss={});Object.values(H.q).forEach(h=>{if(h.last===2)h.last=0});hsave()}
+function errsV(){stopChrono();$('#chrono').style.display='none';R=null;setHead('errs');scrollTo(0,0);
+ const eps=ALL.map(e=>({e,m:Object.entries((H.ep[e.id]||{}).miss||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1])})).filter(x=>x.m.length).sort((a,b)=>b.m.reduce((s,x)=>s+x[1],0)-a.m.reduce((s,x)=>s+x[1],0));
+ const qs=QUESTIONS.filter(q=>H.q[q[0]]&&H.q[q[0]].last===2);const n=eps.reduce((s,x)=>s+x.m.length,0)+qs.length;
+ const fmt=l=>l[0]==='!'?'🖐️ '+l.slice(1):'🗣️ '+l;
+ $('#m').innerHTML=`<div class="errbar"><div><b>📕 Mes erreurs</b><span>${n?n+' erreur(s) à retravailler':'Aucune erreur pour l\'instant'}</span></div>${n?'<button data-a="clrerr">🧹 Effacer</button>':''}</div>
+ ${n?'':'<div class="hid">Fais des épreuves et marque ✗ ce que tu oublies : tout arrive ici.</div>'}
+ ${eps.map(x=>`<div class="res"><h3>${x.e.t}<span>${(H.ep[x.e.id]||{}).last??'—'} %</span></h3><ul>${x.m.map(([l,c])=>`<li>${fmt(l)}${c>1?` <b style="color:var(--rd)">×${c}</b>`:''}</li>`).join('')}</ul><div style="margin-top:8px"><button class="vb" data-e="${x.e.id}">↻ Refaire cette épreuve</button></div></div>`).join('')}
+ ${qs.length?`<div class="sec">Questions ratées</div>`+qs.map(q=>`<div class="res"><h3>❓ ${q[0]}</h3><ul style="color:#ddd"><li>${q[1]}</li></ul></div>`).join(''):''}`;
+ $('#f').innerHTML=n?`<button class="p" data-a="weak">🎯 Retravailler mes erreurs</button>`:''}
 function confirmReset(){const b=document.getElementById('rst');if(b.dataset.c){return true}b.dataset.c=1;b.textContent='Appuie encore pour tout effacer';setTimeout(()=>{if(b){delete b.dataset.c;b.textContent='Remettre à zéro'}},3000);return false}
-function homeV(){stopChrono();$('#chrono').style.display='none';R=null;scrollTo(0,0);
+function homeV(){setHead('home');stopChrono();$('#chrono').style.display='none';R=null;scrollTo(0,0);
  const ex=new Date(2026,11,10),now=new Date(),dj=Math.ceil((new Date(ex.getFullYear(),ex.getMonth(),ex.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
  const jtxt=dj>1?`J-${dj}`:dj===1?'Demain':dj===0?'Aujourd\'hui':'Passé';
  const done=ALL.filter(e=>H.ep[e.id]),avg=done.length?Math.round(done.reduce((s,e)=>s+H.ep[e.id].last,0)/done.length):0,we=weakEps(),wq=weakQs();
  const cats={};ALL.forEach(e=>{(cats[e.cat]=cats[e.cat]||[]).push(e)});
  const badge=e=>{const h=H.ep[e.id];if(!h)return '<small>à faire</small>';const c=h.last>=90?'var(--gr)':h.last>=60?'var(--yl)':'var(--rd)';return `<small style="color:${c};font-weight:800">${h.last} %</small>`};
- $('#m').innerHTML=`<div class="exam"><div><div class="k">Examen pratique · jeudi 10 décembre</div><div class="jj">${jtxt}</div></div>
+ $('#m').innerHTML=`<div class="exam"><div><div class="k">CCA blanc · secourisme</div><div class="jj" style="font-size:22px">Ton entraînement</div></div>
   <div class="kpis"><div><b>${done.length}/${ALL.length}</b><span>épreuves faites</span></div><div><b>${done.length?avg+' %':'—'}</b><span>moyenne</span></div><div><b>${H.sessions}</b><span>oraux blancs</span></div></div></div>
- <div class="sure"><b>Tombe à coup sûr :</b> <span>RCP adulte · DSA 4 fois sur 5</span><span>Évolution</span><span>Prise de pouls</span><span>GASPS</span><span>+ 2 à 3 exercices</span></div>
+ <div class="sure"><b>Tombe à coup sûr :</b> <span>RCP adulte · DSA 4 fois sur 5</span><span>3 évolutions RCP</span><span>Prise de pouls</span><span>GASPS</span><span>+ 2 à 3 exercices</span></div>
  <button class="big hero2" style="--c:#ff8a3d" data-a="oral"><span class="e">🎓</span><b>Oral blanc complet</b><span>Comme le jour J : RCP + évolution · pouls · 2 à 3 exercices de thèmes différents · 5 questions dont GASPS · chrono</span></button>
  <div class="grid2">
  <button class="big" style="--c:#c084fc" data-a="inf"><span class="e">♾️</span><b>Oral à l'infini</b><span>Épreuves sans fin</span></button>
@@ -315,13 +362,13 @@ function homeV(){stopChrono();$('#chrono').style.display='none';R=null;scrollTo(
  </div>
  ${we.length||wq.length?`<button class="big" style="--c:#ff6b7a" data-a="weak"><span class="e">🎯</span><b>Mes points faibles</b><span>${we.length} épreuve(s) à reprendre · ${wq.length} question(s) ratée(s)${we[0]?` · pire : ${we[0].e.t} (${we[0].h.last} %)`:''}</span></button>`:''}
  <div class="sec">Choisir une épreuve</div><div class="list">${Object.entries(cats).map(([c,l])=>`<div class="sec" style="margin-top:10px">${c}</div>`+l.map(e=>`<button data-e="${e.id}">${e.t}${badge(e)}</button>`).join('')).join('')}</div>
- ${done.length||Object.keys(H.q).length?`<div style="text-align:center;margin:18px 0 4px"><button id="rst" class="rst" data-a="reset">Remettre à zéro</button></div>`:''}`;
- $('#f').innerHTML=`<button class="p" data-a="oral">🎓 Lancer un oral blanc</button>`}
+ `;
+ $('#f').innerHTML='';document.body.style.paddingBottom='24px'}
 function ytUrl(id){return location.protocol.startsWith('http')?`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`:`https://vaultex13.github.io/revision-cca-pratique/lecteur.html?v=${id}&autoplay=1`}
 function vidBlock(e,it){const V=VIDEOS[e.id];if(!V)return '';
  return `<div class="vids">${V.map((v,k)=>`<button class="vb ${it.vid===k?'on':''}" data-v="${k}">▶ ${v[0]}</button>`).join('')}</div>${it.vid!=null?`<div class="yt"><iframe src="${ytUrl(V[it.vid][1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:''}`}
 function dots(){if(R.inf){let ok=0,tot=0;R.items.slice(0,R.i).forEach(it=>{if(it.kind==='q'){tot++;if(it.st===1)ok++}else{tot+=it.lines.length;ok+=Object.values(it.st).filter(v=>v===1).length}});return `<div class="tip"><span>♾️ ${R.i} faite(s)</span>${tot?`<span>✓ ${Math.round(100*ok/tot)} %</span>`:''}<span data-a="stop" style="cursor:pointer;color:var(--rd);font-weight:800">■ Arrêter et voir le bilan</span></div>`}return `<div class="dots">${R.items.map((it,k)=>`<i class="${k<R.i?'d':k===R.i?'c':''}"></i>`).join('')}</div>`}
-function show(){scrollTo(0,0);const it=R.items[R.i];if(!it)return end();
+function show(){setHead('act');scrollTo(0,0);document.body.style.paddingBottom='';const it=R.items[R.i];if(!it)return end();
  const lbl=R.inf?`∞ · n° ${R.i+1}`:R.items.length>1?`${R.i+1} / ${R.items.length}`:'Épreuve';
  if(it.kind==='ep'){const e=it.e;
   let h=dots()+`<div class="hero"><div class="k">${lbl} · ${e.cat}</div><h2>${e.t}</h2><div class="src">${e.src}</div>${vidBlock(e,it)}<div class="sc"><b>Situation :</b> ${it.sc}${e.mat?`<br><b>🔧 Matériel :</b> <span style="font-weight:800;color:${e.mat.startsWith('AVEC')?'var(--gr)':'var(--rd)'}">${e.mat}</span>`:''}${it.evo?`<br><b>Puis :</b> ${it.evo.t}`:''}</div></div>
@@ -349,7 +396,7 @@ document.addEventListener('click',ev=>{
  if(e){single(ALL.find(x=>x.id===e.dataset.e));return}
  if(l&&R){const it=R.items[R.i];const k=+l.dataset.l;it.st[k]=((it.st[k]||0)+1)%3;if(!it.st[k])delete it.st[k];show();window.scrollTo(0,document.body.scrollHeight);return}
  if(!a)return;const it=R&&R.items[R.i];
- if(a==='weak')weak();else if(a==='slot')openSlot();else if(a==='reset'){if(confirmReset()){H={ep:{},q:{},sessions:0};hsave();homeV()}}else if(a==='oral')oral();else if(a==='inf')infinite();else if(a==='quiz')quiz();else if(a==='home')homeV();
+ if(a==='weak')weak();else if(a==='slot')openSlot();else if(a==='reset'){ask('↺','Remettre à zéro la progression ?','Scores, oraux blancs et erreurs seront effacés.',()=>{H={ep:{},q:{},sessions:0};hsave();homeV()})}else if(a==='errs')errsV();else if(a==='clrerr'){ask('🧹','Effacer toutes tes erreurs ?','Les phrases oubliées et les questions ratées seront effacées. Tes scores restent.',()=>{clearErr();if(VIEW==='errs')errsV();else homeV()})}else if(a==='oral')oral();else if(a==='inf')infinite();else if(a==='quiz')quiz();else if(a==='home')homeV();
  else if(a==='rand')single(pick(ALL));
  else if(a==='next1'){it.shown++;show();window.scrollTo(0,document.body.scrollHeight)}
  else if(a==='all'){it.shown=it.lines.length;show()}
@@ -359,6 +406,9 @@ document.addEventListener('click',ev=>{
  else if(a==='qok'||a==='qko'){it.st=a==='qok'?1:2;record(it);R.i++;if(R.inf&&!R.items[R.i])R.items.push(infNext());show()}
  else if(a==='stop'){R.items=R.items.slice(0,R.i+(R.items[R.i]&&(R.items[R.i].kind==='q'?R.items[R.i].st:Object.keys(R.items[R.i].st).length)?1:0));R.i=R.items.length;show()}
 });
-$('#home').onclick=homeV;homeV();
+document.getElementById('menu').onclick=e=>{e.stopPropagation();const d=document.getElementById('dd');d.hidden=!d.hidden};
+document.addEventListener('click',e=>{if(!e.target.closest('#dd,#menu'))document.getElementById('dd').hidden=true},true);
+document.getElementById('door').onclick=()=>ask('🚪','Êtes-vous sûr de vouloir quitter ?','Tu reviens au menu d\'accueil.',()=>homeV());
+homeV();
 </script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
