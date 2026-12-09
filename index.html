@@ -295,37 +295,56 @@ const POULS = [
 ];
 
 const QUESTIONS = [
-  ['Que sont les GASPS ?', 'Des mouvements respiratoires <b>pré-mortem</b>, présents dans <b>40 %</b> des arrêts cardio-respiratoires : <b>bruyants, agoniques, lents, anarchiques, inefficaces</b>. On les considère comme une <b>absence de respiration</b> → RCP.', 'Fiche J1 p. 3'],
-  ['Quels sont les 3 cas d\'évolution de la RCP ?', '① Inconscient + ne respire pas → je continue la RCP. ② Inconscient + respire → heure TU, <b>PLS</b>, O₂, couverture, DSA branché, surveillance. ③ Conscient + respire → heure TU, <b>décubitus dorsal là où il est, coussin sous la tête</b>, O₂, couverture, DSA branché, surveillance.', 'Fiche J1 p. 1 · manuel p. 59'],
-  ['Quand peut-on arrêter la RCP ?', 'Reprise des fonctions vitales · analyse / choc du DSA · relais par un PNC · relais par les secours à l\'arrivée · ordre d\'un <b>médecin PAX avec sa carte professionnelle</b> · ordre du <b>SAMU aéro par radio</b>.', 'Fiche J1 p. 1'],
-  ['Combien de types de brûlures avez-vous vus ? Lesquels ?', 'La brûlure <b>thermique</b> (ex. 2ᵉ degré : rougeurs, phlyctènes, douleur) et <b>3 autres types</b> : <b>inhalation</b> (éloigner les PAX de la zone), <b>chimique / ingestion</b> (ne pas faire vomir), <b>électrique</b> (ne pas déshabiller) → <b>appel SAMU aéro</b>.', 'Fiche J2 p. 3'],
-  ['Pourquoi fait-on un emballage ? Sur quoi ?', 'Il <b>protège hermétiquement</b> une blessure — <b>plaie, brûlure, fracture ouverte</b> — dans l\'attente d\'une <b>prise en charge médicale</b>. 7 emballages : front, nuque, coude, genou, main, pied, doigt.', 'Fiche J2 p. 2'],
-  ['Quelles sont les règles d\'un bandage ?', 'Ôter les bijoux · bande Velpeau 5, 7 ou 10 cm · globe ouvert · <b>débuter par 2 circulaires avec frein</b> · <b>terminer par 2 circulaires + arrêt</b> (épingle ou sparadrap) · <b>ne jamais bloquer la circulation</b>.', 'Manuel p. 65'],
-  ['Quelles sont les 4 façons de protéger une plaie simple ?', '<b>Bandage occlusif · bandage simple · emballage · pansement</b>. (Le bandage est le plus fréquent à l\'examen.)', 'Fiche J2 p. 1 · manuel p. 66'],
-  ['Qu\'est-ce que la règle des 3A ? Et des 2A ?', '3A (hémorragie) : <b>Appuyer, Allonger, Alerter le CDB</b>. 2A (garrot) : <b>Allonger, Alerter le CDB</b> (on n\'appuie plus).', 'Fiche J2 p. 1-2'],
-  ['Quand pose-t-on un garrot ?', 'Exceptionnellement, <b>uniquement</b> en cas de <b>crash</b>, <b>section d\'un membre</b> ou <b>fracture ouverte qui saigne +++</b>.', 'Fiche J2 p. 2'],
-  ['Quels sont les signes d\'un choc hypovolémique ?', '<b>Sensation de froid</b> et <b>sueurs abondantes</b> (le manuel ajoute la pâleur intense).', 'Fiche J2 p. 2 · manuel p. 71'],
-  ['Définissez la tension artérielle maxima. Quelle est la norme ?', 'Pression du sang sur les parois des artères quand le <b>ventricule gauche</b> l\'éjecte dans l\'<b>aorte</b> (systole). Norme : <b>105 à 140 mmHg</b>.', 'Manuel p. 38'],
-  ['Pouls radial ou carotidien : sur qui ?', '<b>Radial</b> : adulte ou enfant <b>conscient</b>. <b>Carotidien</b> : en principe <b>inconscient</b>. <b>Huméral</b> : nourrisson. Toujours <b>3 doigts</b> (2 pour le nourrisson), jamais le pouce, sur 1 minute. On annonce : « Le pouls est à … <b>battements par minute, réguliers et bien frappés</b> ».', 'Manuel p. 37'],
-  ['Que veut dire MATHS ? Quand l\'utilise-t-on ?', '<b>Maladies, Âge, Traitements, Hospitalisations, Sucre</b> — pour le <b>malaise</b>.', 'Fiche J1 p. 4'],
-  ['Quand faites-vous un appel médecin pour un malaise ?', 'Perte de connaissance · <b>FR &lt; 10 ou &gt; 24</b> · <b>TA &lt; 9 ou &gt; 16</b> (90 / 160 mmHg).', 'Fiche J1 p. 4'],
-  ['Quels sont les signes d\'un AVC ?', 'Faiblesse ou paralysie d\'un membre · déformation de la face · perte de la vision · mal de tête soudain · perte d\'équilibre, vertiges · difficultés à parler ou à comprendre.', 'Manuel p. 43'],
-  ['Quelles sont les 6 observations d\'une fracture fermée ?', '<b>Déformation · œdème · ecchymose · absence de plaie · douleur exquise à la palpation douce · impotence fonctionnelle totale</b>.', 'Fiche J2 p. 4'],
-  ['Avec quoi immobilise-t-on une fracture à bord ? À l\'examen ?', 'But : bloquer les articulations <b>au-dessus et au-dessous</b> de la fracture. À bord : attelles prêtes à l\'emploi, sinon <b>bouteilles d\'eau</b> vidées et compressées, <b>revues</b>, <b>couvertures</b>. À l\'examen : <b>revues et couvertures</b>. Jamais de lien sur le trait de fracture.', 'Manuel p. 78'],
-  ['Quelle immobilisation pour chaque fracture ?', 'Doigt : <b>syndactylie</b> ou <b>attelle rigide</b> (stylo) · Main : <b>revue pliée</b> · Poignet : <b>gouttière</b> + écharpe simple · Avant-bras : <b>gouttière + 3 liens</b> + écharpe simple · Bras : <b>écharpe simple + contre-écharpe</b> · Épaule / clavicule : <b>écharpe oblique</b> · Cheville / jambe : <b>attelle en étrier</b> (revues + couverture + liens).', 'Manuel p. 79-96'],
-  ['Complications vasculaires et nerveuses : que surveille-t-on ?', 'Vasculaires : <b>couleur, chaleur</b>. Nerveuses : <b>sensibilité, motricité</b>. Toutes les 15 minutes après l\'immobilisation.', 'Fiche J2 p. 4'],
-  ['Citez 10 éléments de la TPS.', 'Bandes Nylex · gants · masques chirurgicaux · compresses stériles · pansements adhésifs · sparadrap · épingles · ciseaux · coton · désinfectant · tulle gras · kit de réanimation · sérum physiologique · 4 médicaments.', 'Manuel p. 65'],
-  ['Quels sont les 4 médicaments de la TPS et leur posologie ?', '<b>Paracétamol</b> 2 × 500 mg toutes les 4-6 h, max 3 g/j · <b>Maalox</b> 1-2 cp, max 6 fois/j · <b>Imodium</b> 2 gélules puis 1 par selle, max 8/j · <b>Nautamine</b> 1-2 cp toutes les 6 h, max 6/j.', 'Fiche médicaments'],
-  ['Quels rythmes cardiaques le DSA choque-t-il ?', 'Rythme <b>normal / sinusal</b> → <b>pas de choc</b> · <b>Fibrillation ventriculaire</b> → <b class="r">choc</b> · <b>Absence de rythme / asystolie</b> → <b>pas de choc</b>.', 'Fiche J1 p. 2'],
-  ['Contre-indications et précautions des 4 médicaments ?', '<b>Paracétamol</b> : insuffisance hépatique grave · <b>Maalox</b> : insuffisance rénale grave, à prendre à distance des autres médicaments · <b>Imodium</b> : boire de l\'eau, éviter légumes et laitages, manger des féculents · <b>Nautamine</b> : 30 min avant le départ, somnolence environ 3 h.', 'Fiche médicaments'],
-  ['Obstruction partielle ou totale : comment les différencier ?', 'Partielle : il <b>peut</b> parler, tousser, respirer → faire tousser. Totale : il <b>ne peut pas</b>, mains au cou, cyanose → 1 à 5 claques dorsales + 1 à 5 compressions abdominales.', 'Fiche J1 p. 3'],
-  ['Quelles sont les causes d\'une crise d\'hyperventilation ?', '<b>Stress</b> · <b>abus de substances</b> (tabac, café, drogues, alcool) · <b>asthme</b>.', 'Fiche J1 p. 3'],
-  ['Pourquoi la PLS ? Quand la fait-on à gauche ?', 'Elle garde les voies aériennes libres (langue, écoulement des liquides) chez un PAX <b>inconscient qui respire</b>. À <b>gauche</b> pour une <b>femme enceinte</b> ou un PAX de <b>forte corpulence</b>.', 'Manuel p. 43-46'],
-  ['Pourquoi la main plus haute que le coude dans une écharpe ?', 'Pour favoriser la <b>circulation de retour</b> (position déclive). On laisse le bout des doigts visible pour la surveillance.', 'Manuel p. 86'],
-  ['Corps étranger dans le nez : que faites-vous ?', '<b>Ne pas tenter de le retirer</b> · comprimer la narine opposée et faire moucher · sinon tête penchée en avant · <b>ORL à l\'arrivée</b>.', 'Manuel p. 64'],
-  ['Quel débit d\'oxygène pour un adulte ? Pour un nourrisson en PLS ?', 'Adulte : <b>4 l/min</b>. Nourrisson : <b>2 l/min</b>, tuyau devant le nez en évitant les yeux.', 'Manuel p. 46 · 64'],
-  ['Brûlure : combien de temps refroidit-on ?', '<b>10 minutes</b> (au moins), puis sécher sans percer les phlyctènes, hydrater au tulle gras, protéger.', 'Fiche J2 p. 3'],
-  ['Pourquoi note-t-on l\'heure TU ?', 'Pour la transmission aux secours : début de la RCP, pose d\'un garrot (notée sur le PAX), reprise de la respiration / conscience.', 'Fiches J1 · J2'],
+[
+"Quelle est la définition de la TA maxima ? Norme ?",
+"C'est la pression du sang sur les parois des artères au moment de la <b>systole</b>, quand le <b>ventricule gauche</b> éjecte le sang dans l'<b>aorte</b>. Norme : entre <b>105 et 140 mmHg</b>.",
+"Manuel p. 38 · fiches récap Aero School"
+],
+[
+"Quelle est la définition des GASPS ?",
+"Des mouvements respiratoires <b>pré-mortem</b>, présents dans <b>40 %</b> des arrêts cardio-respiratoires : <b>agoniques, lents, bruyants, anarchiques, inefficaces</b>. On les considère comme une <b>absence de respiration</b> → RCP.",
+"Manuel p. 55 · fiche J1 p. 3"
+],
+[
+"Que signifie le message « choc conseillé » lors de l'utilisation du DSA ?",
+"Le DSA a détecté une <b>fibrillation ventriculaire</b> : une contraction <b>rapide, désorganisée et inefficace</b> des ventricules. Le cœur ne pompe plus, il tremble. Le <b>choc électrique</b> arrête la fibrillation. Après le choc : 30 compressions + 2 insufflations jusqu'à la prochaine analyse (toutes les 2 minutes).",
+"Manuel p. 52 · 59 · fiches récap Aero School"
+],
+[
+"Que signifie le message « choc non conseillé » lors de l'utilisation du DSA ?",
+"<b>Pas de fibrillation ventriculaire</b> : le cœur a soit <b>repris une activité normale</b>, soit <b>n'a plus d'activité</b> (asystolie). Il faut alors refaire un <b>bilan respiratoire</b> : le PNC 1 le demande au PNC 2.",
+"Manuel p. 59 · fiches récap Aero School"
+],
+[
+"Quelle est la profondeur du MCE chez un adulte / un enfant / un nourrisson ? (au choix)",
+"<b>Adulte</b> : <b>5 à 6 cm</b> (2 mains, milieu du sternum).<br><b>Enfant</b> : environ <b>1/3 de l'épaisseur du thorax, à peu près 4 cm</b> (talon d'1 main).<br><b>Nourrisson</b> : <b>1/3 de l'épaisseur du thorax, à peu près 3 cm</b> (pulpe de 2 doigts).<br>Toujours <b>100 à 120 compressions par minute</b>.",
+"Manuel p. 56 · 62 · 64"
+],
+[
+"Comment place-t-on les électrodes du DSA adulte chez un enfant ?",
+"<b>Une électrode sur le thorax</b>, <b>la seconde dans le dos, entre les 2 omoplates</b>. Si le DSA a un système pour <b>réduire l'intensité du choc</b>, l'activer.",
+"Manuel p. 62"
+],
+[
+"Quelle est la FC moyenne chez l'adulte / l'enfant / le nourrisson ? (au choix)",
+"<b>Adulte</b> : <b>60 à 100</b> battements par minute.<br><b>Enfant</b> : <b>70 à 140</b>.<br><b>Nourrisson</b> : <b>100 à 160</b> (nouveau-né : 120 à 160).",
+"Fiches récap Aero School · normes"
+],
+[
+"Quelle est la FR moyenne chez l'adulte / l'enfant / le nourrisson ? (au choix)",
+"<b>Adulte</b> : <b>15 à 20</b> mouvements par minute.<br><b>Enfant</b> : <b>20 à 30</b>.<br><b>Nourrisson</b> : <b>30 à 60</b>.",
+"Fiches récap Aero School · normes"
+],
+[
+"Quelle est la quantité d'air à insuffler dans les poumons d'un adulte / un enfant / un nourrisson ? (au choix)",
+"<b>Adulte</b> : insufflation d'<b>1 seconde</b>, <b>jusqu'au début du soulèvement du thorax</b> (trop d'air ou trop vite → air dans l'estomac, régurgitation).<br><b>Enfant</b> : le <b>volume d'air contenu dans la bouche du PNC</b> (1 volume buccal).<br><b>Nourrisson</b> : <b>la moitié du volume buccal</b>, bouche et nez englobés.",
+"Manuel p. 58 · 62 · 63"
+],
+[
+"Quelles sont les différences entre une RCP adulte et enfant ou nourrisson ?",
+"<b>Adulte</b> : on commence par les compressions · <b>30 MCE / 2 insufflations</b> · 2 mains · 5 à 6 cm.<br><b>Enfant et nourrisson</b> : l'arrêt est le plus souvent d'origine <b>respiratoire</b>, donc on commence par <b>5 insufflations « starters »</b> · <b>15 MCE / 2 insufflations</b>.<br><b>Enfant</b> : talon d'<b>1 main</b> · environ 4 cm · 1 volume buccal · électrodes thorax + dos.<br><b>Nourrisson</b> : pulpe de <b>2 doigts</b> · environ 3 cm · bouche + nez · ½ volume buccal.<br>Pour tous : 100 à 120 par minute, bilan respiratoire toutes les 5 séries.",
+"Manuel p. 56 · 62-64 · fiches récap Aero School"
+]
 ];
 
 const VIDEOS = {
@@ -458,7 +477,7 @@ function homeV(){setHead('home');stopChrono();$('#chrono').style.display='none';
  <div class="grid2">
  <button class="big" style="--c:#c084fc" data-a="inf"><span class="e">♾️</span><b>Oral à l'infini</b><span>Épreuves sans fin</span></button>
  <button class="big" style="--c:#fbbf24" data-a="rand"><span class="e">🎲</span><b>Au hasard</b><span>1 épreuve parmi ${ALL.length}</span></button>
- <button class="big" style="--c:#34d399" data-a="quiz"><span class="e">❓</span><b>Questions de cours</b><span>10 parmi ${QUESTIONS.length}</span></button>
+ <button class="big" style="--c:#34d399" data-a="quiz"><span class="e">❓</span><b>Questions de cours</b><span>Les ${QUESTIONS.length} questions de l'examen</span></button>
  <button class="big" style="--c:#22d3ee" data-a="slot"><span class="e">🎰</span><b>Slot des procédures</b><span>Procédure + variable</span></button>
  </div>
  <button class="big exam-t" style="--c:#22d3ee" data-a="exam"><span class="e">👥</span><b>Mode examinateur</b><span>En binôme : un ami passe l'oral, tu coches · prénoms · critères DGAC · inversion des rôles</span></button>
@@ -529,5 +548,19 @@ document.getElementById('menu').onclick=e=>{e.stopPropagation();const d=document
 document.addEventListener('click',e=>{if(!e.target.closest('#dd,#menu'))document.getElementById('dd').hidden=true},true);
 document.getElementById('bulb').onclick=e=>{e.stopPropagation();HOPEN?helpClose():helpOpen()};document.getElementById('hx').onclick=()=>helpClose();document.getElementById('hdim').onclick=()=>helpClose();
 document.getElementById('door').onclick=()=>ask(DOORI,'Êtes-vous sûr de vouloir quitter ?','Tu reviens au menu d\'accueil.',()=>homeV());
+/* Bouton retour du téléphone : on ferme par palier, puis on demande avant de quitter */
+let LEAVING=false;const EXITI='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>';
+function trap(){if(!(history.state&&history.state.ccap))history.pushState({ccap:1},'',location.href)}
+function backStep(){
+  const q=document.getElementById('qbox');if(q){q.remove();return}
+  const v=document.getElementById('vov');if(v){v.remove();return}
+  if(HOPEN){helpClose();return}
+  const dd=document.getElementById('dd');if(dd&&!dd.hidden){dd.hidden=true;return}
+  const so=document.getElementById('slotov');if(so){const f=so.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage({ccap:'back'},'*');else slotQuit();return}
+  if(VIEW!=='home'){document.getElementById('door').click();return}
+  ask(EXITI,'Quitter l\'application ?','Tu pourras la rouvrir quand tu veux.',()=>{LEAVING=true;history.back();setTimeout(()=>{LEAVING=false;trap()},700)});
+  const n=document.getElementById('qno');if(n)n.addEventListener('click',trap);return 'exit'}
+addEventListener('popstate',()=>{if(LEAVING)return;if(document.getElementById('qbox')&&document.querySelector('#qbox .qin b')?.textContent.startsWith('Quitter l')){LEAVING=true;history.back();return}if(backStep()!=='exit')trap()});
+trap();
 homeV();
 </script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
